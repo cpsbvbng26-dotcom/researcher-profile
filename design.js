@@ -59,20 +59,91 @@ function sealSvg() {
     + '</svg>';
 }
 
+/* 黄金比。帯の拍子と、最初の画面の図の比は、どちらもここから式で出す。数を手で並べない（2026-12-01）。 */
+const PHI = (1 + Math.sqrt(5)) / 2;
+
+/* フィボナッチ語。a → ab、b → a の置き換えを繰り返した語の頭 n 字。
+ * a を 0、b を 1 と読むと 1 が続かない。底を黄金比 φ とする β 展開（β 変換 x ↦ φx mod 1）の桁の列が守る決まりと同じである。
+ * 周期を持たず、どこを切っても長い拍（a）と短い拍（b）の数の比が φ に近づく。 */
+function fibWord(n) {
+  let w = 'a';
+  while (w.length < n) w = w.replace(/[ab]/g, (c) => (c === 'a' ? 'ab' : 'a'));
+  return w.slice(0, n);
+}
+
 /* 帯。頁のいちばん上に置く墨の帯で、ロゴの枠を小さくして一列に並べる。
- * 幅は頁に合わせて伸びるので、型（pattern）で繰り返す。 */
-const BAND = { height: 8, step: 16, box: 4 };
+ * 2026-12-01 から、枠の間はフィボナッチ語の拍子で刻む。長い拍（a）には枠を、短い拍（b）には菱形の点を置く。
+ * 長い拍と短い拍の長さの比は φ である。型（pattern）の一周りは、語の頭 cells 字（フィボナッチ数）で、
+ * その中の a と b の数もフィボナッチ数になる（21 と 13）。頁の幅に合わせて、この一周りを繰り返す。 */
+const BAND = { height: 8, box: 4, short: 12, cells: 34, dot: 1.4 };
+
+function bandCells() {
+  const { short } = BAND;
+  const long = short * PHI;
+  let x = 0;
+  return [...fibWord(BAND.cells)].map((c) => {
+    const w = c === 'a' ? long : short;
+    const cell = { kind: c, x, w };
+    x += w;
+    return cell;
+  });
+}
 
 function bandSvg() {
-  const { height: h, step, box } = BAND;
+  const { height: h, box, dot } = BAND;
+  const cells = bandCells();
+  const period = r2(cells.reduce((n, c) => n + c.w, 0));
   const sw = r2(Math.max(1, box * FRAME_RATIO * 2.5));
-  const x = (step - box) / 2, y = (h - box) / 2;
+  const y = (h - box) / 2;
+  const marks = cells.map((c) => {
+    const cx = c.x + c.w / 2;
+    return c.kind === 'a'
+      ? `<rect x="${r2(cx - box / 2)}" y="${y}" width="${box}" height="${box}" fill="none" stroke-width="${sw}" class="band-gold-stroke"/>`
+      : `<polygon points="${r2(cx - dot)},${h / 2} ${r2(cx)},${r2(h / 2 - dot)} ${r2(cx + dot)},${h / 2} ${r2(cx)},${r2(h / 2 + dot)}" class="band-gold-fill"/>`;
+  }).join('');
   return `<svg class="band" width="100%" height="${h}" aria-hidden="true" focusable="false">`
-    + `<defs><pattern id="band-frames" width="${step}" height="${h}" patternUnits="userSpaceOnUse">`
-    + `<rect x="${x}" y="${y}" width="${box}" height="${box}" fill="none" stroke-width="${sw}" class="band-gold-stroke"/>`
+    + `<defs><pattern id="band-frames" width="${period}" height="${h}" patternUnits="userSpaceOnUse">`
+    + marks
     + '</pattern></defs>'
     + `<rect width="100%" height="${h}" class="band-ink"/>`
     + `<rect width="100%" height="${h}" fill="url(#band-frames)"/>`
+    + '</svg>';
+}
+
+/* 窓。最初の画面の右に置く、黄金比の長方形を正方形で切り分けた図（2026-12-01）。
+ * 横長の長方形（幅 φ、高さ 1 の比）から、左・上・右・下の順に正方形を切り取る。残りはいつも同じ比の長方形で、
+ * 切り取る正方形の辺は一つごとに 1/φ 倍になる。正方形は小さいものほど濃く塗り、切り分けが寄っていく一点
+ * （極）に菱形の点を置く。いちばん大きな正方形の中に、銘（ロゴの枠と字の形）が座る。
+ * 円弧は引かない。形は長方形と多角形だけで、ロゴと同じ作り方である。 */
+const GOLDEN = { height: 100, squares: 10, dot: 1.6 };
+/* 正方形の塗りの濃さ。いちばん大きな正方形（銘が座る）はごく薄く、そこから一つごとに φ^(3/4) 倍ずつ濃くし、0.6 で止める。 */
+const GOLDEN_SHADES = Array.from({ length: GOLDEN.squares }, (_, k) => Math.min(0.6, Math.round(0.035 * Math.pow(PHI, 0.75 * k) * 1000) / 1000));
+
+function goldenSquares() {
+  const H = GOLDEN.height;
+  let x = 0, y = 0, w = H * PHI, h = H;
+  const out = [];
+  for (let k = 0; k < 60; k++) {
+    let sq;
+    switch (k % 4) {
+      case 0: sq = [x, y, h]; x += h; w -= h; break;            /* 左を切る */
+      case 1: sq = [x, y, w]; y += w; h -= w; break;            /* 上を切る */
+      case 2: sq = [x + w - h, y, h]; w -= h; break;            /* 右を切る */
+      default: sq = [x, y + h - w, w]; h -= w; break;           /* 下を切る */
+    }
+    out.push(sq);
+  }
+  return { squares: out.slice(0, GOLDEN.squares), pole: [x + w / 2, y + h / 2] };
+}
+
+function goldenSvg() {
+  const H = GOLDEN.height, W = r2(H * PHI), d = GOLDEN.dot;
+  const { squares, pole } = goldenSquares();
+  const [px, py] = pole;
+  return `<svg class="golden" viewBox="-1 -1 ${r2(W + 2)} ${H + 2}" aria-hidden="true" focusable="false">`
+    + `<rect x="0" y="0" width="${W}" height="${H}" class="golden-edge"/>`
+    + squares.map(([x, y, s], k) => `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(s)}" height="${r2(s)}" class="golden-sq golden-${k}"/>`).join('')
+    + `<polygon points="${r2(px - d)},${r2(py)} ${r2(px)},${r2(py - d)} ${r2(px + d)},${r2(py)} ${r2(px)},${r2(py + d)}" class="golden-pole"/>`
     + '</svg>';
 }
 
@@ -124,11 +195,12 @@ function css() {
     ':root {',
     tokenBlock(),
     '}',
-    /* 帯。頁の上の欄の上端に一本。墨の地に金の小さな枠を並べる。 */
+    /* 帯。頁の上の欄の上端に一本。墨の地に金の小さな枠と菱形の点を、フィボナッチ語の拍子で並べる。 */
     'header { border-bottom: 1px solid var(--line); }',
     '.band { display: block; }',
     '.band-ink { fill: var(--seal-ink); }',
     '.band-gold-stroke { stroke: var(--seal-gold); }',
+    '.band-gold-fill { fill: var(--seal-gold); }',
     /* 最初の画面。名前の下に長い飾りを置き、ローマ字の字間を詰める。 */
     '.hero .orn-long { display: block; margin: 0 0 var(--sp-5); }',
     '.hero { position: relative; }',
@@ -187,6 +259,67 @@ function css() {
     '.timeline .tl-fill { fill: var(--accent); }',
     '.timeline .tl-count { text-align: right; color: var(--text); }',
     '.timeline-total { margin: var(--sp-3) 0 0; padding-left: var(--sp-4); font-size: var(--fs-sm); color: var(--text); border-left: 2px solid var(--accent); }',
+    /* ---------- 2026-12-01 の足し（組版・窓・仕切り・狭い画面のナビ） ---------- */
+    /* 組版。日本語の行は、句読点と小書きの仮名を行頭に置かない（strict）。見出しと最初の一文は、
+     * 対応するブラウザで文節で折り返す（auto-phrase）。対応しないブラウザでは、前と同じ折り返しになる。 */
+    ':lang(ja) p, :lang(ja) li, :lang(ja) dd, :lang(ja) figcaption { line-break: strict; }',
+    ':lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) .hero-what, :lang(ja) .entries span { word-break: auto-phrase; }',
+    'p, li, dd { hanging-punctuation: allow-end; }',
+    '.hero h1 { font-feature-settings: "palt" 1; }',
+    /* 名前の頁（トップ）。題の札（eyebrow）を持たない最初の画面だけ、広い画面で名前を大きくし、字の間を開ける。 */
+    '.hero:not(:has(> .eyebrow)) h1 { letter-spacing: .1em; }',
+    '@media (min-width: 62rem) { .hero:not(:has(> .eyebrow)) { --fs-name: 3rem; } }',
+    '.sec-head h2, .profile-section .profile-label { font-family: var(--font-serif); font-feature-settings: "palt" 1; letter-spacing: .06em; }',
+    '.hero-what { font-family: var(--font-serif); font-feature-settings: "palt" 1; letter-spacing: .02em; }',
+    /* 窓。広い画面（80rem 以上）だけに出す。図の右の端は頁の余白に出し、いちばん大きな正方形に銘を座らせる。
+     * 図の幅 --gw と高さ --gh の比は φ で、design.js の数から出す。
+     * 幅は、画面の幅の問い合わせ（@media）ではなく、main を器にした問い合わせ（@container）で見る。
+     * @media の rem は、根の字を大きくしても変わらない。文字だけを 200% にした 1280px の画面で、図が頁の外へ
+     * はみ出していた（check_keyboard.js が 272px と数えた）。@container の rem は根の字の大きさに従う。 */
+    'main { container: page / inline-size; }',
+    '.golden { display: none; }',
+    '.golden-edge { fill: none; stroke: var(--line); stroke-width: .6; }',
+    '.golden-sq { fill: var(--accent); fill-opacity: 0; stroke: var(--accent); stroke-width: .45; stroke-opacity: .7; }',
+    ...GOLDEN_SHADES.map((a, k) => '.golden-' + k + ' { fill-opacity: ' + a + '; }'),
+    '.golden-pole { fill: var(--accent); }',
+    '@container page (min-width: 80rem) {',
+    '  .hero { --gw: 16rem; --gh: 9.8885rem; }',
+    '  .hero .golden { display: block; position: absolute; z-index: -1; top: 3rem; right: -8.5rem; width: var(--gw); height: var(--gh); }',
+    '  .hero::after { content: none; }',
+    /* 銘は、いちばん大きな正方形（一辺 --gh）の真ん中に座る。正方形の右の端は、図の右の端から --gw − --gh だけ内側にある。 */
+    '  .hero .seal { top: calc(3rem + (var(--gh) - 7rem) / 2); right: calc(-8.5rem + var(--gw) - var(--gh) + (var(--gh) - 7rem) / 2); filter: none; }',
+    '}',
+    /* 図は、小さい正方形ほど遅れて現れる。動きを減らす設定では動かさない（現れたままの絵になる）。 */
+    '@media (prefers-reduced-motion: no-preference) {',
+    '  .golden-sq, .golden-pole { animation: golden-in .9s ease-out both; }',
+    '  .golden-0 { animation-delay: 0ms; }',
+    '  .golden-1 { animation-delay: 120ms; }',
+    '  .golden-2 { animation-delay: 240ms; }',
+    '  .golden-3 { animation-delay: 360ms; }',
+    '  .golden-4 { animation-delay: 480ms; }',
+    '  .golden-5 { animation-delay: 600ms; }',
+    '  .golden-6 { animation-delay: 720ms; }',
+    '  .golden-7 { animation-delay: 840ms; }',
+    '  .golden-8 { animation-delay: 960ms; }',
+    '  .golden-9 { animation-delay: 1080ms; }',
+    '  .golden-pole { animation-delay: 1300ms; }',
+    '  @keyframes golden-in { from { opacity: 0; } to { opacity: 1; } }',
+    '}',
+    /* 仕切り。細い線の、左から 1/φ の点に、指し色の短い区切りを置く。黄金分割の点である。 */
+    '.rule { height: 5px; background: linear-gradient(90deg, var(--line) 0 calc(61.8034% - 1.25rem), transparent calc(61.8034% - 1.25rem) calc(61.8034% - .5rem),'
+      + ' var(--accent) calc(61.8034% - .5rem) calc(61.8034% + .5rem), transparent calc(61.8034% + .5rem) calc(61.8034% + 1.25rem), var(--line) calc(61.8034% + 1.25rem))'
+      + ' 0 50% / 100% 1px no-repeat, linear-gradient(var(--accent), var(--accent)) calc(61.8034% - 2.5px) 50% / 5px 5px no-repeat; }',
+    /* 狭い画面のナビ。項目を一行に並べ、横に送る。頁は横に送らず、ナビの中だけが送れる。
+     * 明暗の切り替えは、行の右の端に留める。焦点が入った項目は、ブラウザが見える位置まで送る。 */
+    '@media (max-width: 30rem) {',
+    '  .head-row { flex-wrap: nowrap; align-items: center; gap: var(--sp-3); }',
+    '  .nav { width: auto; flex: 1 1 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;'
+      + ' padding: var(--sp-1) 0 var(--sp-1) var(--sp-3);'
+      + ' -webkit-mask-image: linear-gradient(90deg, transparent, var(--text) var(--sp-3), var(--text) calc(100% - 3.5rem), transparent calc(100% - 2.25rem), var(--text) calc(100% - 2rem));'
+      + ' mask-image: linear-gradient(90deg, transparent, var(--text) var(--sp-3), var(--text) calc(100% - 3.5rem), transparent calc(100% - 2.25rem), var(--text) calc(100% - 2rem)); }',
+    '  .nav::-webkit-scrollbar { display: none; }',
+    '  .nav .theme-toggle { position: sticky; right: 0; background: var(--bg); }',
+    '}',
     /* 頁の下の欄。帯を細くもう一度置く代わりに、上端を金の線にする。 */
     'footer { border-top: 2px solid var(--seal-gold); }',
     '@media (max-width: 40rem) {',
@@ -199,7 +332,7 @@ function css() {
     /* 紙。帯は刷らない。飾りと罫は、テンプレートの印刷の色（指し色が黒）で刷る。札は地を塗らず、途中で切らない。 */
     '@media print {',
     '  :root, :root[data-theme="dark"] { --seal-ink: #000; --seal-gold: #000; }',
-    '  .band { display: none; }',
+    '  .band, .golden { display: none; }',
     '  .works-table tr, .timeline li { break-inside: avoid; }',
     '  .works-table tr { background: none; }',
     '  footer { border-top-width: 1px; }',
@@ -212,4 +345,4 @@ function applies(profile) {
   return typeof (profile && profile.siteUrl) === 'string' && profile.siteUrl.indexOf(SITE) === 0;
 }
 
-module.exports = { SITE, LOGO, BAND, ORN, BAR, TOKENS, FRAME_RATIO, logoSvg, sealSvg, bandSvg, ornamentSvg, barSvg, css, applies };
+module.exports = { SITE, LOGO, BAND, ORN, BAR, GOLDEN, PHI, TOKENS, FRAME_RATIO, fibWord, bandCells, goldenSquares, logoSvg, sealSvg, bandSvg, goldenSvg, ornamentSvg, barSvg, css, applies };

@@ -1152,11 +1152,11 @@ function build() {
    * translate="no" は標準の属性、notranslate は Google の翻訳が見る印である。 */
   html = html.replace(/<code>/g, '<code translate="no" class="notranslate">');
 
-  /* 意匠の飾り。名前の下に長いもの、節の見出しの下に短いものを置く。
+  /* 意匠の飾り。最初の画面に窓（黄金比の長方形の図、2026-12-01）と銘、名前の下に長いもの、節の見出しの下に短いものを置く。
    * 見出しの字は変えない。飾りは読み上げない。 */
   if (useDesign) {
     html = html
-      .replace('<section class="wrap hero">\n', '<section class="wrap hero">\n    ' + design.sealSvg() + '\n')
+      .replace('<section class="wrap hero">\n', '<section class="wrap hero">\n    ' + design.goldenSvg() + '\n    ' + design.sealSvg() + '\n')
       .replace(/(<h1 class="serif reveal">[^\n]*<\/h1>\n(?: {4}<p class="romaji reveal">[^\n]*<\/p>\n)?)/,
         '$1    ' + design.ornamentSvg('long') + '\n')
       .replace(/(<div class="sec-head reveal">\n\s*<h2 class="serif">[^\n]*<\/h2>)/g,
