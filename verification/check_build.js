@@ -553,6 +553,36 @@ section('3b. 作者のサイトの設定（五言語の日付・目標・頁の�
     ok('引いた文の CSS は、引いた文を持つ頁にだけ出る', /\.notes-list blockquote\.profile-core \{/.test(dl) && top.indexOf('blockquote.profile-core') < 0);
   }
 
+  /* 2026-11-30。利用者が求めた「SNS だけは緩く運用しています」。頁の下の欄の sns から、免責事項の「SNS での発信」の節へつなぐ。
+   * 日本語の欄は日本語の節へ、ほかの四言語は英語の節へ。作者のサイトの頁にだけ出し、免責事項のすぐ後に置く。予想のサイトには出さない。 */
+  {
+    const D = 'https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/';
+    const WANT = { ja: D + 'DISCLAIMER.md#sns-での発信', en: D + 'DISCLAIMER.en.md#social-media', de: D + 'DISCLAIMER.en.md#social-media', fr: D + 'DISCLAIMER.en.md#social-media', it: D + 'DISCLAIMER.en.md#social-media' };
+    const 問題 = (G) => Object.keys(WANT).filter((l) => { const x = (G[l] || {}).sns; return !x || x.url !== WANT[l] || !x.label || /https?:\/\/(x|twitter)\.com/.test(JSON.stringify(x)); });
+    const b = 問題(F);
+    ok('頁の下の欄の組（footer.json）が、五言語とも SNS の扱いの道を一つずつ、その言語の免責事項の節（独仏伊は英語の節）で持つ', b.length === 0, b.join(', '));
+    const 壊 = [Object.assign({}, F, { fr: Object.assign({}, F.fr, { sns: { label: 'x', url: WANT.ja } }) }),
+      Object.assign({}, F, { ja: Object.assign({}, F.ja, { sns: undefined }) }),
+      Object.assign({}, F, { en: Object.assign({}, F.en, { sns: { label: 'x', url: 'https://x.com/example' } }) })].map(問題);
+    ok('壊して確かめる：仏語の欄を日本語の節へ向ける・日本語の欄から外す・英語の欄をアカウントへ向けるのどれでも落ちる', 壊.every((x) => x.length > 0));
+    const gen = (cfg, overlay) => {
+      const o = fs.mkdtempSync(path.join(require('os').tmpdir(), 'rp-sns-'));
+      try {
+        execFileSync(process.execPath, [path.join(ROOT, 'build.js')], { env: Object.assign({}, process.env, { PROFILE_CONFIG: path.join(ROOT, cfg), PROFILE_OUT: o }, overlay ? { PROFILE_OVERLAY: path.join(ROOT, overlay) } : {}), stdio: 'pipe' });
+        return fs.readFileSync(path.join(o, 'index.html'), 'utf8');
+      } catch (e) { return ''; }
+    };
+    const footOf = (x) => (/<footer>[\s\S]*?<\/footer>/.exec(x) || [''])[0];
+    const 並び = [['site.json', 'DISCLAIMER.md', WANT.ja], ['site.it.json', 'DISCLAIMER.en.md', WANT.it], ['notes.en.json', 'DISCLAIMER.en.md', WANT.en]].filter(([c, d, w]) => {
+      const f = footOf(gen(c));
+      const i = f.indexOf('blob/main/' + d + '"'), j = f.indexOf('href="' + w + '"'), k = f.indexOf('design-legal');
+      return !(i >= 0 && j > i && k > j);
+    }).map(([c]) => c);
+    ok('作者のサイトの頁の下の欄が、免責事項のすぐ後に SNS の扱いの道を置き、そのあとにデザインに関する法的な扱いの頁を置く（3 本で生成）', 並び.length === 0, 並び.join(', '));
+    const gw = gen('golden-window.en.json', 'golden-window.site.json');
+    ok('予想のサイトの頁には、SNS の扱いの道が出ない', gw.length > 0 && gw.indexOf('#social-media') < 0 && gw.indexOf('#sns-') < 0);
+  }
+
   /* 所属は「ZEN大学」／「ZEN University」だけを書く。肩書きでは書かない（決めごと 6、2026-11-11）。 */
   const 所属 = [];
   ['site.json', 'site.en.json', 'cv.json'].forEach((f) => {
