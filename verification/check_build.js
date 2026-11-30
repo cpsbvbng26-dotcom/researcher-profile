@@ -845,7 +845,7 @@ section('3g. 作者のサイトの意匠（帯・飾り・年表・色・字）'
     if (/href|https?:|<text|<image|font/i.test(svg)) bad.push('字か外への参照');
     return bad;
   };
-  const svgs = () => [design.bandSvg(), design.sealSvg(), design.ornamentSvg('long'), design.ornamentSvg('short'), design.barSvg(3, 7)];
+  const svgs = () => [design.bandSvg(), design.sealSvg(), design.goldenSvg(), design.ornamentSvg('long'), design.ornamentSvg('short'), design.barSvg(3, 7)];
 
   const css = design.css();
   const cssNow = cssProblems(css);
@@ -918,6 +918,161 @@ section('3g. 作者のサイトの意匠（帯・飾り・年表・色・字）'
   try { timeline('id,recorded\nA-1,2026-9-8\n'); } catch (e) { threw = true; }
   ok('壊して確かめる：年表は引用符の中の改行とカンマを読み、日の順に並べ、日付でない記録の日で止まる',
      JSON.stringify(t1) === JSON.stringify([{ date: '2026-09-07', count: 1 }, { date: '2026-09-08', count: 2 }]) && threw);
+})();
+
+/* 2026-12-01。作者のサイトの意匠の足し（帯の拍子・窓・組版・仕切り・狭い画面のナビ）。決まりは README の「意匠」にある。
+ * - 帯の印は、フィボナッチ語の拍子で並ぶ。語は、design.js の置き換えとは別のやり方（⌊nφ⌋ の差）で数え直して突き合わせる。
+ * - 長い拍と短い拍の長さの比は φ。型の一周りは 34 拍で、長い拍が 21、短い拍が 13。
+ * - 窓は、黄金比の長方形を正方形で切り分けた図。正方形の辺は一つごとに 1/φ 倍で、どれも長方形の中にあり、重ならない。
+ *   切り分けが寄っていく一点（極）の点は、最後の一巡り（四つの正方形）が囲む長方形の中にある。
+ *   一巡りの四つの正方形と残りは、その巡りを始めた長方形を埋め、極はどの巡りの長方形にも入るからである。
+ * - 窓は作者のサイトの最初の画面に一つだけ、銘の前に入る。予想のサイトには入らない。
+ * - 動き（animation）は、動きを減らさない設定（prefers-reduced-motion: no-preference）の中にだけ書く。
+ * - 窓を出す規則は、main を器にした問い合わせ（@container page）の中にだけ置く。
+ * どの決まりも、壊した入力で落ちることを先に確かめる。 */
+section('3k. 作者のサイトの意匠の足し（帯の拍子・窓・動き）');
+(() => {
+  const { execFileSync } = require('child_process');
+  const design = require(path.join(ROOT, 'design.js'));
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  /* 帯の印を、左から a（枠）と b（菱形の点）の列に読む。 */
+  const marks = (svg) => [...svg.matchAll(/<(rect|polygon) [^>]*class="band-gold-(stroke|fill)"/g)].map((m) => (m[2] === 'stroke' ? 'a' : 'b')).join('');
+  /* フィボナッチ語を、置き換えではなく ⌊(n+1)φ⌋ − ⌊nφ⌋ で数え直す。差が 2 なら a、1 なら b。 */
+  const sturm = (n) => Array.from({ length: n }, (_, i) => (Math.floor((i + 2) * PHI) - Math.floor((i + 1) * PHI) === 2 ? 'a' : 'b')).join('');
+  const bandProblems = (svg) => {
+    const bad = [];
+    const w = marks(svg);
+    if (w.length !== 34) bad.push('印の数 ' + w.length);
+    if (w !== sturm(w.length)) bad.push('拍子がフィボナッチ語でない');
+    const na = (w.match(/a/g) || []).length, nb = (w.match(/b/g) || []).length;
+    if (na !== 21 || nb !== 13) bad.push('長い拍 ' + na + '・短い拍 ' + nb);
+    const xs = [...svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="[\d.]+" fill="none"[^>]*class="band-gold-stroke"/g)].map((m) => Number(m[1]) + Number(m[2]) / 2);
+    const ys = [...svg.matchAll(/<polygon points="[\d.]+,[\d.]+ ([\d.]+),/g)].map((m) => Number(m[1]));
+    /* 印の中心を左から並べ、隣り合う中心の間が、拍の長さの半分ずつの和になっているかを見る。長い拍と短い拍の比は φ。 */
+    const centers = [];
+    let ia = 0, ib = 0;
+    [...w].forEach((c) => centers.push(c === 'a' ? xs[ia++] : ys[ib++]));
+    const S = design.BAND.short, L = S * PHI;
+    const len = (c) => (c === 'a' ? L : S);
+    for (let i = 1; i < centers.length; i++) {
+      const want = (len(w[i - 1]) + len(w[i])) / 2;
+      if (!(Math.abs(centers[i] - centers[i - 1] - want) < 0.02)) { bad.push('印の間 ' + i); break; }
+    }
+    const period = Number((/<pattern id="band-frames" width="([\d.]+)"/.exec(svg) || [])[1]);
+    if (!(Math.abs(period - (21 * L + 13 * S)) < 0.02)) bad.push('一周り ' + period);
+    return bad;
+  };
+  const band = design.bandSvg();
+  const bandNow = bandProblems(band);
+  ok('帯の印が、フィボナッチ語（⌊nφ⌋ の差で数え直したもの）の拍子で 34 拍（長い拍 21・短い拍 13）並び、拍の長さの比が φ', bandNow.length === 0, bandNow.join(' / '));
+  const bandBroken = [
+    band.replace(/<polygon [^>]*class="band-gold-fill"\/>/, (m) => m.replace(/<polygon points="[^"]*"/, '<rect x="0" y="2" width="4" height="4" fill="none"').replace('band-gold-fill', 'band-gold-stroke')),
+    band.replace(/(<pattern id="band-frames" width=")([\d.]+)/, (m, a, v) => a + String(Number(v) + 1)),
+    band.replace(/<rect x="([\d.]+)" y="2" width="4" height="4" fill="none"/, (m, x) => m.replace('x="' + x + '"', 'x="' + (Number(x) + 3) + '"')),
+    band.replace(/<polygon [^>]*class="band-gold-fill"\/>/, ''),
+  ].map(bandProblems);
+  ok('壊して確かめる：点を枠に替える・一周りを延ばす・枠を一つずらす・点を一つ抜く、のどれでも落ちる（' + bandBroken.filter((b) => b.length).length + ' / ' + bandBroken.length + '）',
+     bandBroken.every((b) => b.length > 0));
+
+  /* 窓。 */
+  const goldenProblems = (svg) => {
+    const bad = [];
+    const vb = (/viewBox="-1 -1 ([\d.]+) ([\d.]+)"/.exec(svg) || []).slice(1).map(Number);
+    const edge = /<rect x="0" y="0" width="([\d.]+)" height="([\d.]+)" class="golden-edge"\/>/.exec(svg);
+    if (!edge) return ['外の長方形が無い'];
+    const W = Number(edge[1]), H = Number(edge[2]);
+    if (!(Math.abs(W / H - PHI) < 0.001)) bad.push('外の長方形の比 ' + (W / H).toFixed(4));
+    if (!(Math.abs(vb[0] - (W + 2)) < 0.01 && Math.abs(vb[1] - (H + 2)) < 0.01)) bad.push('viewBox');
+    const sq = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" class="golden-sq golden-(\d+)"\/>/g)]
+      .map((m) => ({ x: +m[1], y: +m[2], w: +m[3], h: +m[4], k: +m[5] }));
+    if (sq.length !== design.GOLDEN.squares) bad.push('正方形の数 ' + sq.length);
+    sq.forEach((q, i) => {
+      if (q.k !== i) bad.push('並び ' + i);
+      if (Math.abs(q.w - q.h) > 0.011) bad.push('正方形でない ' + i);
+      if (q.x < -0.01 || q.y < -0.01 || q.x + q.w > W + 0.02 || q.y + q.h > H + 0.02) bad.push('長方形の外 ' + i);
+      if (i > 0 && !(Math.abs(sq[i - 1].w / q.w - PHI) < 0.02)) bad.push('辺の比 ' + i);
+    });
+    for (let i = 0; i < sq.length; i++) for (let j = i + 1; j < sq.length; j++) {
+      const a = sq[i], b = sq[j];
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox > 0.02 && oy > 0.02) bad.push('重なり ' + i + '・' + j);
+    }
+    const pole = /<polygon points="([\d.]+),([\d.]+) ([\d.]+),([\d.]+) ([\d.]+),([\d.]+) ([\d.]+),([\d.]+)" class="golden-pole"\/>/.exec(svg);
+    if (!pole) bad.push('極の点が無い');
+    else {
+      const px = (+pole[1] + +pole[5]) / 2, py = (+pole[4] + +pole[8]) / 2, turn = sq.slice(-4);
+      const x0 = Math.min(...turn.map((q) => q.x)), y0 = Math.min(...turn.map((q) => q.y));
+      const x1 = Math.max(...turn.map((q) => q.x + q.w)), y1 = Math.max(...turn.map((q) => q.y + q.h));
+      if (turn.length < 4 || !(px > x0 && px < x1 && py > y0 && py < y1)) bad.push('極の点が最後の一巡りの外');
+    }
+    return bad;
+  };
+  const golden = design.goldenSvg();
+  const gNow = goldenProblems(golden);
+  ok('窓が、比 φ の長方形を ' + design.GOLDEN.squares + ' の正方形に切り分け、辺は一つごとに 1/φ 倍で、正方形は長方形の中にあって重ならず、極の点は最後の一巡りの中にある',
+     gNow.length === 0, gNow.join(' / '));
+  const gBroken = [
+    golden.replace(/(class="golden-edge"\/>)/, '$1').replace(/<rect x="0" y="0" width="([\d.]+)"/, '<rect x="0" y="0" width="150"'),
+    golden.replace(/(<rect x="[\d.]+" y="[\d.]+" width=")([\d.]+)(" height="[\d.]+" class="golden-sq golden-3")/, (m, a, v, c) => a + (Number(v) + 2) + c),
+    golden.replace(/<rect [^>]*class="golden-sq golden-9"\/>/, ''),
+    golden.replace(/(<rect x=")([\d.]+)(" y="[\d.]+" width="[\d.]+" height="[\d.]+" class="golden-sq golden-1")/, (m, a, v, c) => a + '50' + c),
+    golden.replace(/<polygon points="[^"]*" class="golden-pole"\/>/, '<polygon points="9,10 10,9 11,10 10,11" class="golden-pole"/>'),
+  ].map(goldenProblems);
+  ok('壊して確かめる：外の長方形の比・正方形の辺・正方形を一つ抜く・重ねる・極の点を外へ出す、のどれでも落ちる（' + gBroken.filter((b) => b.length).length + ' / ' + gBroken.length + '）',
+     gBroken.every((b) => b.length > 0));
+
+  /* 動き。animation は prefers-reduced-motion: no-preference の中だけ。塗りの濃さは、小さな正方形ほど濃い（減らない）。 */
+  const motionProblems = (css) => {
+    const bad = [];
+    const blocks = [...css.matchAll(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g)].map((m) => m[0]);
+    let rest = css;
+    blocks.forEach((b) => { rest = rest.replace(b, ''); });
+    if (/(^|[\s;{])animation(-name)?:/.test(rest) || /@keyframes/.test(rest)) bad.push('動きを減らす設定でも動く');
+    const shades = [...css.matchAll(/\.golden-(\d+) \{ fill-opacity: ([\d.]+); \}/g)].map((m) => Number(m[2]));
+    if (shades.length !== design.GOLDEN.squares) bad.push('塗りの段の数 ' + shades.length);
+    shades.forEach((v, i) => { if (i > 0 && v < shades[i - 1]) bad.push('塗りが薄くなる ' + i); });
+    return bad;
+  };
+  const css = design.css();
+  const mNow = motionProblems(css);
+  ok('動きは、動きを減らさない設定の中にだけあり、窓の塗りは小さな正方形ほど濃い（' + design.GOLDEN.squares + ' 段）', mNow.length === 0, mNow.join(' / '));
+  const mBroken = [css + '.golden { animation: golden-in 1s; }\n', css.replace('.golden-5 { fill-opacity: ', '.golden-5 { fill-opacity: 0.01; } .x { fill-opacity: '),
+    css + '@keyframes spin { from { opacity: 0; } }\n'].map(motionProblems);
+  ok('壊して確かめる：外に動きを書く・塗りを途中で薄くする・外に keyframes を置く、のどれでも落ちる（' + mBroken.filter((b) => b.length).length + ' / ' + mBroken.length + '）',
+     mBroken.every((b) => b.length > 0));
+
+  /* 窓を出す規則（display: block）は、main を器にした問い合わせ（@container page）の中にだけ置く。
+   * @media の rem は根の字の大きさに従わず、文字だけを 200% にした画面で図が頁の外へはみ出したからである。 */
+  const showProblems = (c) => {
+    const bad = [];
+    if (!/(^|\n)main \{ container: page \/ inline-size; \}/.test(c)) bad.push('main が器でない');
+    const blocks = [...c.matchAll(/@container page \(min-width: [\d.]+rem\) \{[\s\S]*?\n\}/g)].map((m) => m[0]);
+    let rest = c;
+    blocks.forEach((x) => { rest = rest.replace(x, ''); });
+    if (!blocks.some((x) => /\.golden \{ display: block;/.test(x))) bad.push('器の問い合わせの中に窓を出す規則が無い');
+    if (/\.golden \{[^}]*display: block/.test(rest)) bad.push('器の外で窓を出す');
+    return bad;
+  };
+  const sNow = showProblems(css);
+  ok('窓は、main を器にした問い合わせ（@container page）の中でだけ出る', sNow.length === 0, sNow.join(' / '));
+  const sBroken = [css.replace('@container page (min-width: 80rem) {', '@media (min-width: 80rem) {'), css.replace('main { container: page / inline-size; }', '')].map(showProblems);
+  ok('壊して確かめる：@media に戻す・main の器を外す、のどちらでも落ちる（' + sBroken.filter((x) => x.length).length + ' / ' + sBroken.length + '）', sBroken.every((x) => x.length > 0));
+
+  /* 頁。作者のサイトのトップに窓が一つ、銘の前に入り、予想のサイトには入らない。 */
+  const gen = (cfg, overlay) => {
+    const out = fs.mkdtempSync(path.join(require('os').tmpdir(), 'rp-design-k-'));
+    try {
+      execFileSync(process.execPath, [path.join(ROOT, 'build.js')], { env: Object.assign({}, process.env,
+        { PROFILE_CONFIG: path.join(ROOT, cfg), PROFILE_OUT: out }, overlay ? { PROFILE_OVERLAY: path.join(ROOT, overlay) } : {}), stdio: 'pipe' });
+      return fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    } catch (e) { return ''; } finally { fs.rmSync(out, { recursive: true, force: true }); }
+  };
+  const top = gen('site.json');
+  const count = (h, x) => h.split(x).length - 1;
+  ok('作者のサイトのトップに、窓が一つ、最初の画面の頭で銘の前に入る',
+     count(top, golden) === 1 && top.indexOf('<section class="wrap hero">\n    ' + golden + '\n    ' + design.sealSvg() + '\n') >= 0);
+  const gw = gen('golden-window.en.json', 'golden-window.site.json');
+  ok('予想のサイトの頁には、窓も帯の拍子の点も入らない', gw !== '' && gw.indexOf('class="golden"') < 0 && gw.indexOf('band-gold-fill') < 0);
 })();
 
 /* 2026-11-23。奥行き。決まりは README の「奥行き」にある（3i）。テンプレートと意匠と生成した頁の CSS を読む。
