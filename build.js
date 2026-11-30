@@ -255,6 +255,8 @@ function renderFooterExtra(profile) {
     `<a href="${esc(l.url)}"${linkAttrs(l.url)}>${esc(l.label)}</a>`);
   /* sitePages は作者のサイトの頁にだけ出す（2026-11-22）。予想のサイトも同じ欄の組を使うが、そこにその頁は無い。 */
   if (design.applies(profile)) {
+    /* SNS だけは緩く運用していることを、免責事項の節へつなぐ（2026-11-30、利用者が求めた）。作者のサイトの頁にだけ出し、免責事項のすぐ後に置く。 */
+    if (set.sns) links.push(`<a href="${esc(set.sns.url)}"${linkAttrs(set.sns.url)}>${esc(set.sns.label)}</a>`);
     arr(set.sitePages).forEach((l) => links.push(`<a href="${esc(siteRel(profile.siteUrl, l.page))}">${esc(l.label)}</a>`));
   }
   if (set.updated) {

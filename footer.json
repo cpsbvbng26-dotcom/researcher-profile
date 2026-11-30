@@ -1,5 +1,5 @@
 {
-  "_": "頁の下の欄に足す道（連絡・免責）と、中身が変わった日の見出し。設定の footerSet に言語の名を書いた頁にだけ出す。運営者は footer の欄（© の行）が名乗る。連絡先は GitHub の issue だけで、個人の連絡先は置かない（決めごと 9）。欄は一行に収めるので、道の名は短く書く（2026-11-12）。sitePages は、作者のサイトの頁にだけ出す同じサイトの頁への道で、page は根からの道（2026-11-22、デザインに関する法的な扱いの頁）。",
+  "_": "頁の下の欄に足す道（連絡・免責）と、中身が変わった日の見出し。設定の footerSet に言語の名を書いた頁にだけ出す。運営者は footer の欄（© の行）が名乗る。連絡先は GitHub の issue だけで、個人の連絡先は置かない（決めごと 9）。欄は一行に収めるので、道の名は短く書く（2026-11-12）。sitePages は、作者のサイトの頁にだけ出す同じサイトの頁への道で、page は根からの道（2026-11-22、デザインに関する法的な扱いの頁）。sns は、SNS だけは緩く運用していることを示す免責事項の節への道で、作者のサイトの頁にだけ出す（2026-11-30、利用者が求めた）。予想のサイトの欄は一字一句前のままにする。",
   "ja": {
     "links": [
       { "label": "連絡", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose" },
@@ -8,6 +8,7 @@
     "sitePages": [
       { "label": "デザインの法的な扱い", "page": "notes/design-legal.html" }
     ],
+    "sns": { "label": "SNS だけは緩く運用しています", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md#sns-での発信" },
     "updated": "最終更新"
   },
   "en": {
@@ -18,6 +19,7 @@
     "sitePages": [
       { "label": "Design: legal handling", "page": "notes/design-legal.en.html" }
     ],
+    "sns": { "label": "Only social media is run loosely", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
     "updated": "Last changed"
   },
   "de": {
@@ -28,6 +30,7 @@
     "sitePages": [
       { "label": "Design: rechtliche Behandlung (englisch)", "page": "notes/design-legal.en.html" }
     ],
+    "sns": { "label": "Nur soziale Medien werden locker betrieben (englisch)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
     "updated": "Zuletzt geändert"
   },
   "fr": {
@@ -38,6 +41,7 @@
     "sitePages": [
       { "label": "Design : traitement juridique (en anglais)", "page": "notes/design-legal.en.html" }
     ],
+    "sns": { "label": "Seuls les réseaux sociaux sont gérés de façon souple (en anglais)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
     "updated": "Dernière modification"
   },
   "it": {
@@ -48,6 +52,7 @@
     "sitePages": [
       { "label": "Design: trattamento giuridico (in inglese)", "page": "notes/design-legal.en.html" }
     ],
+    "sns": { "label": "Solo i social media sono gestiti in modo informale (in inglese)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
     "updated": "Ultima modifica"
   }
 }
