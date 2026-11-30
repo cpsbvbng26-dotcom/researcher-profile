@@ -90,7 +90,7 @@
       "id": "a8",
       "title": "Article 8 (Personal information)",
       "nav": false,
-      "html": "\n      <div class=\"profile-core\"><ol>\n        <li>At present, the pages set no cookie and carry no analytics.</li>\n        <li>Personal information received is handled as the Disclaimer, “Information”, sets out.</li>\n        <li>The title and text of an issue reach a language model only with the consent of the person concerned (Disclaimer, “Issues and the language model”).</li>\n      </ol></div>\n    "
+      "html": "\n      <div class=\"profile-core\"><ol>\n        <li>At present, the pages set no cookie and carry no analytics.</li>\n        <li>Personal information received is handled as the Disclaimer, “Information”, sets out.</li>\n        <li>From 2026-11-30, the title and text of an issue are given to no language model (Disclaimer, “Issues and the language model”).</li>\n      </ol></div>\n    "
     },
     {
       "id": "a9",
