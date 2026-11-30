@@ -96,14 +96,39 @@ function spiral() {
   return { squares: sq, d };
 }
 
-function sealSvg() {
-  const W = SPIRAL.width, H = r2(W * PHI), p = SPIRAL.stroke / 2;
-  const { squares, d } = spiral();
-  return `<svg class="gw-seal" viewBox="${-p} ${-p} ${W + 2 * p} ${r2(H + 2 * p)}" aria-hidden="true" focusable="false">`
-    + squares.map(([x, y, s]) => `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(s)}" height="${r2(s)}" class="gw-seal-sq" stroke-width="${SPIRAL.stroke}"/>`).join('')
-    + `<path d="${d}" class="gw-seal-arc" stroke-width="${SPIRAL.stroke * 1.5}"/>`
-    + '</svg>';
+/* 渦の目（極）。正方形を切り取る操作を限りなく続けたときに、円弧の端が寄っていく一点。
+ * 幅 W・高さ Wφ の長方形では、左上を原点として (W/(φ²+1), Wφ³/(φ²+1)) になる。
+ * 操作を有限回まわした端と突き合わせる検査は、trinity-operator の check_site.py にある（そちらは倍精度で 40 回まわす）。 */
+function spiralPole() {
+  const W = SPIRAL.width, q = PHI * PHI + 1;
+  return [W / q, W * PHI * PHI * PHI / q];
 }
+
+/* 版（2026-12-01）。墨の地に、金で、黄金比の長方形の切り分けと渦と目を描いた一枚。
+ * 地の周りに MAT だけ余白を取り、内側に金の細い枠を引く。円弧は pathLength を 1 にして、
+ * 動きを許す設定のときだけ、CSS が線を引き始めから描き終わりまで伸ばす。 */
+const PLATE = { mat: 9, frame: 3.5, frameStroke: 0.6, squareOpacity: 0.42, pole: 1.6 };
+
+function sealSvg() {
+  const W = SPIRAL.width, H = W * PHI, m = PLATE.mat, f = PLATE.frame;
+  const { squares, d } = spiral();
+  const [px, py] = spiralPole();
+  const r = PLATE.pole;
+  const VW = r2(W + 2 * m), VH = r2(H + 2 * m);
+  return `<svg class="gw-seal" viewBox="0 0 ${VW} ${VH}" aria-hidden="true" focusable="false">`
+    + `<rect width="${VW}" height="${VH}" class="gw-plate-ink"/>`
+    + `<rect x="${f}" y="${f}" width="${r2(VW - 2 * f)}" height="${r2(VH - 2 * f)}" class="gw-plate-frame" stroke-width="${PLATE.frameStroke}"/>`
+    + `<g transform="translate(${m} ${m})">`
+    + squares.map(([x, y, s]) => `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(s)}" height="${r2(s)}" class="gw-seal-sq" stroke-width="${SPIRAL.stroke / 2}"/>`).join('')
+    + `<path d="${d}" class="gw-seal-arc" stroke-width="${SPIRAL.stroke * 1.5}" pathLength="1"/>`
+    + `<path d="M${r2(px - r)} ${r2(py)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0" class="gw-plate-pole"/>`
+    + '</g></svg>';
+}
+
+/* 仕切りの線に、窓を印す。線の左端を δ = 0、右端を δ = 1 と読み、窓 1/φ < δ < 2/3 の区間だけを金にする。
+ * 百分率は式から出し、小数第四位で丸める（trinity-operator の check_site.py が式と突き合わせる）。 */
+const WINDOW = { lo: 1 / PHI, hi: 2 / 3 };
+const pct = (v) => (Math.round(v * 1e6) / 1e4).toFixed(4) + '%';
 
 /* 色。ロゴの二色だけを足す。余白・角の丸み・高さの段は、テンプレートが持つ。 */
 const TOKENS = { '--gw-ink': LOGO.ink, '--gw-gold': LOGO.gold };
@@ -125,16 +150,32 @@ function css() {
     '.hero { position: relative; }',
     '.hero .gw-orn-long { display: block; margin: var(--sp-3) 0 var(--sp-5); }',
     '.gw-seal { display: none; }',
-    '.gw-seal-sq { fill: none; stroke: var(--line); }',
-    '.gw-seal-arc { fill: none; stroke: var(--accent); stroke-linecap: round; }',
+    '.gw-plate-ink { fill: var(--gw-ink); }',
+    '.gw-plate-frame { fill: none; stroke: var(--gw-gold); }',
+    `.gw-seal-sq { fill: none; stroke: var(--gw-gold); stroke-opacity: ${PLATE.squareOpacity}; }`,
+    '.gw-seal-arc { fill: none; stroke: var(--gw-gold); stroke-linecap: round; }',
+    '.gw-plate-pole { fill: var(--gw-gold); }',
     '@media (min-width: 62rem) {',
     '  .hero { isolation: isolate; }',
     '  .hero .gw-seal { display: block; position: absolute; top: 4.5rem; right: 1.5rem; width: 7rem; height: auto; filter: drop-shadow(1px 1px 0 var(--card)); }',
-    "  .hero::after { content: ''; position: absolute; z-index: -1; top: 2.5rem; right: -1rem; width: 12rem; height: 15rem; pointer-events: none;"
+    "  .hero::after { content: ''; position: absolute; z-index: -1; top: 2rem; right: -1.5rem; width: 14rem; height: 18rem; pointer-events: none;"
       + ' background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);'
       + ' background-size: .75rem .75rem; -webkit-mask-image: radial-gradient(closest-side, var(--text), transparent); mask-image: radial-gradient(closest-side, var(--text), transparent); }',
-    '  .hero > .eyebrow, .hero > h1, .hero > .romaji { padding-right: 9rem; }',
+    '  .hero > .eyebrow, .hero > h1, .hero > .romaji { padding-right: 11rem; }',
     '}',
+    /* 渦を引く。動きを許す設定のときだけ、円弧を描き始めから描き終わりまで一度だけ伸ばす。目は円弧が描き終わってから灯す。 */
+    '@media (prefers-reduced-motion: no-preference) {',
+    '  .hero .gw-seal-arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gw-draw 2.4s cubic-bezier(.4, 0, .2, 1) .3s forwards; }',
+    '  .hero .gw-plate-pole { opacity: 0; animation: gw-lit .6s ease-out 2.6s forwards; }',
+    '}',
+    '@keyframes gw-draw { to { stroke-dashoffset: 0; } }',
+    '@keyframes gw-lit { to { opacity: 1; } }',
+    /* 仕切りの線。左端を δ = 0、右端を δ = 1 と読み、窓の区間だけ金にする。 */
+    `.rule { height: 3px; background: linear-gradient(90deg, transparent ${pct(WINDOW.lo)}, var(--gw-gold) ${pct(WINDOW.lo)} ${pct(WINDOW.hi)}, transparent ${pct(WINDOW.hi)}),`
+      + ' linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; box-shadow: none; }',
+    /* 節の番号は数字の幅をそろえ、選んだ字は指し色の薄めで塗る。 */
+    '.sec-head h2::before { font-variant-numeric: tabular-nums; }',
+    '::selection { background: var(--accent-soft); color: var(--text); }',
     /* 節の見出し。テンプレートの短い棒（::after）を、三段の区間の飾りに替える。 */
     '.gw-orn-fill { fill: var(--accent); }',
     '.sec-head h2::after { content: none; }',
@@ -174,4 +215,4 @@ function applies(profile) {
   return typeof (profile && profile.siteUrl) === 'string' && profile.siteUrl.indexOf(SITE) === 0;
 }
 
-module.exports = { SITE, PHI, KEEP, LOGO, BAND, ORN, SPIRAL, TOKENS, cantor, spiral, bandSvg, ornamentSvg, sealSvg, css, applies };
+module.exports = { SITE, PHI, KEEP, LOGO, BAND, ORN, SPIRAL, PLATE, WINDOW, TOKENS, cantor, spiral, spiralPole, bandSvg, ornamentSvg, sealSvg, css, applies };
