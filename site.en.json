@@ -4,7 +4,7 @@
   "initials": "TN",
   "lang": "en",
   "title": "Takuya Nemoto | 根本卓哉",
-  "description": "This page holds the preprints of Takuya Nemoto and the tools and records that audit them by machine. A published artifact cannot be revised; only the errata can, so the errata drifts from its source. That drift is machine-detectable without inference. The record of auditing my own papers, and the tool.",
+  "description": "This page holds the preprints of Takuya Nemoto and the tools and records that audit them by machine. A published artifact cannot be revised; only its errata can, and over time the errata drift from their source. That drift can be caught by machine, without inference. Here are the record of auditing my own papers, and the tool that does it.",
   "siteUrl": "https://cpsbvbng26-dotcom.vercel.app/index.en.html",
   "ogCard": "https://cpsbvbng26-dotcom.vercel.app/og/",
   "accent": "#8a6a3d",
@@ -108,7 +108,7 @@
     "contact"
   ],
   "claim": {
-    "statementHtml": "A published artifact cannot be revised. Only the errata can. <strong>So the errata drifts away from its source over time.</strong> A quotation loses a word, occurrences are undercounted, an item declared unresolved is quietly marked resolved. <strong>That drift can be caught by machine, without inference.</strong>",
+    "statementHtml": "A published artifact cannot be revised. Only the errata can, <strong>and over time the errata drift away from their source.</strong> A quotation loses a word, occurrences are undercounted, an item declared unresolved is quietly marked resolved. <strong>That drift can be caught by machine, without inference.</strong>",
     "statement": "corrections drift from their sources, and the drift is machine-detectable",
     "rows": [
       {
