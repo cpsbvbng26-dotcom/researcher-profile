@@ -272,8 +272,25 @@ function renderFooterExtra(profile) {
 
 /* 使っている部品の分だけ、スタイルを足す。**使わない頁のスタイルは一字一句前と同じ。**
  * 予想のサイトは生成物を写して一字一句で照らしているので、ここで黙って変えない。 */
+function expandDiagrams(profile) {
+  const dg = require('./diagrams.js');
+  const lang = profile.lang === 'en' ? 'en' : 'ja';
+  const make = {
+    'gw-regions': () => { const r = dg.gwRegions(lang); return dg.figure('dg-gw-regions', r.svg, esc(r.caption), true); },
+    'gw-dim': () => { const r = dg.gwDimension(lang, JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'gw-dimension.json'), 'utf8'))); return dg.figure('dg-gw-dim', r.svg, esc(r.caption), true); },
+  };
+  arr(profile.blocks).forEach((b) => {
+    if (!b || typeof b.html !== 'string') return;
+    b.html = b.html.replace(/<!--dg:([a-z-]+)-->/g, (m, name) => {
+      if (!make[name]) throw new Error('知らない図です: ' + name);
+      return make[name]();
+    });
+  });
+}
+
 function extraCss(profile) {
   const out = [];
+  if (arr(profile.blocks).some((b) => /<figure class="dg/.test(b.html || ''))) out.push(require('./diagrams.js').css());
   const aims = arr(profile.profile && profile.profile.aims);
   if (aims.length && aims.every((a) => a && typeof a === 'object')) {
     out.push('.aims-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.7; }',
@@ -1026,6 +1043,9 @@ function build() {
       process.exit(1);
     }
   }
+
+  /* 図解（2026-12-01）。本文の <!--dg:名前--> を、diagrams.js が数から描いた図に置き換える。 */
+  expandDiagrams(profile);
 
   if (!profile.name) {
     console.error('設定ファイルに name がありません。');

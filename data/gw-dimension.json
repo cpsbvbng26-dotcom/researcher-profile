@@ -1,0 +1,73 @@
+{
+  "_": "黄金比の窓の中の次元（2026-12-01）。golden-window-resolution の figshare/dataset/prop9_dimension.csv から、delta・A_delta_listed・dim_renewal の三列を写した。diagrams.js が点ごとに根を解き直し、check_build.js がこの写しと突き合わせる。兄弟のリポジトリがあれば、元の CSV の SHA-256 とも突き合わせる。 delta = 0.6666 の行は、A を頭の数個だけ挙げた行で（元の CSV の entropy_h も空）、挙げた n だけから根を解くと値が合わない。この行には partial を付け、図には打たない。",
+  "source": {
+    "repo": "golden-window-resolution",
+    "path": "figshare/dataset/prop9_dimension.csv",
+    "commit": "876587f0ab3d098fe1d0f727e41bd655cacb5e1c",
+    "sha256": "fc87b8ce0920c587a972d404960462f80f570737e9153b273a0321f15dd1cc6c"
+  },
+  "rows": [
+    {
+      "delta": 0.6181,
+      "A": [
+        1,
+        16
+      ],
+      "dim": 0.27241
+    },
+    {
+      "delta": 0.62,
+      "A": [
+        1,
+        9
+      ],
+      "dim": 0.404196
+    },
+    {
+      "delta": 0.63,
+      "A": [
+        1,
+        5
+      ],
+      "dim": 0.60861
+    },
+    {
+      "delta": 0.64,
+      "A": [
+        1,
+        4
+      ],
+      "dim": 0.722146
+    },
+    {
+      "delta": 0.65,
+      "A": [
+        1,
+        4,
+        8
+      ],
+      "dim": 0.82551
+    },
+    {
+      "delta": 0.66,
+      "A": [
+        1,
+        3
+      ],
+      "dim": 0.91993
+    },
+    {
+      "delta": 0.6666,
+      "A": [
+        1,
+        3,
+        9,
+        12,
+        15,
+        19
+      ],
+      "dim": 0.999233,
+      "partial": true
+    }
+  ]
+}

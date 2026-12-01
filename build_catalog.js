@@ -51,6 +51,8 @@ const L = {
     noRepo: '—（リポジトリに置いていない）',
     mit: 'MIT（全体）', mitExcept: 'MIT（ただし {dirs} は CC BY 4.0）', dirSep: '・', split: 'CC BY 4.0（文書）・MIT（コード）', splitText: 'CC BY 4.0（文書と論文）',
     noType: '—', notZenodo: '—（Zenodo に無い）', figshare: '（Figshare）', osf: '（OSF）', noDoi: '—（DOI を持たない）',
+    mapTitle: '地図で見る', mapNav: '地図',
+    mapNote: '表を読む前に、全体の形をつかめるようにしました。どの作品がどの作品の続きか、いつ始めたかが、一目で分かります。',
     dataTitle: '機械で読む形と、列の決め方', dataNav: '機械で読む形',
     dataNote: '同じ中身を、JSON と BibTeX でも配っています。',
     json: '目録の JSON', jsonNote: '題・種類・状態・DOI・正の所在・ライセンス・Zenodo の資源の種類・始めた時期を、作品ごとに',
@@ -84,6 +86,8 @@ const L = {
     noRepo: '— (not in a repository)',
     mit: 'MIT (whole repository)', mitExcept: 'MIT (except {dirs}, under CC BY 4.0)', dirSep: ', ', split: 'CC BY 4.0 (texts) and MIT (code)', splitText: 'CC BY 4.0 (texts and papers)',
     noType: '—', notZenodo: '— (not on Zenodo)', figshare: ' (Figshare)', osf: ' (OSF)', noDoi: '— (no DOI)',
+    mapTitle: 'The works at a glance', mapNav: 'Map',
+    mapNote: 'Before the tables, the shape of the whole: which work continues which, and when each one began.',
     dataTitle: 'Machine-readable forms, and how the columns are decided', dataNav: 'Data',
     dataNote: 'The same content is also published as JSON and BibTeX.',
     json: 'Catalogue as JSON', jsonNote: 'Title, type, status, DOI, canonical location, licence, Zenodo resource type and period begun, for each work',
@@ -348,6 +352,16 @@ function catalogConfig(lang) {
       class: 'notes-list catalog', html: table(works, lang), filterable: true,
     };
   });
+  /* 図解（2026-12-01）：作品の地図と、始めた時期。数は catalog.json と最初のコミットの日付から出す。 */
+  {
+    const dg = require('./diagrams.js');
+    const m = dg.worksMap(SRC, lang), tl = dg.begunTimeline(SRC, lang, begunOf);
+    blocks.unshift({
+      id: 'map', title: t.mapTitle, nav: t.mapNav, note: t.mapNote, class: 'notes-list catalog',
+      html: '\n      ' + dg.figure('dg-works', m.svg, esc(m.caption), 'xl')
+        + '\n      ' + dg.figure('dg-begun', tl.svg, esc(tl.caption), 'xl') + '\n    ',
+    });
+  }
   /* 種類で絞る。頁の中のリンクだけで、スクリプトは足さない（2026-11-12）。 */
   cfg.filter = { label: t.filterLabel, all: t.filterAll,
     items: SRC.types.map((ty) => ({ id: ty.id, name: en ? ty.en : ty.ja })) };
@@ -367,7 +381,7 @@ function catalogConfig(lang) {
   blocks.push({ id: 'data', title: t.dataTitle, nav: t.dataNav, note: t.dataNote, html: '\n' + data.join('\n') + '\n    ' });
   cfg.sections = blocks.map((b) => b.id);
   /* 種類ごとの節はナビに出さない。並べるとナビが一行に収まらない。 */
-  blocks.forEach((b) => { if (b.id !== 'data') b.nav = false; });
+  blocks.forEach((b) => { if (b.id !== 'data' && b.id !== 'map') b.nav = false; });
   cfg.blocks = blocks;
   cfg.extraNav = [
     { name: t.backTop, url: t.top },
