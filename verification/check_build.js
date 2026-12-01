@@ -1565,8 +1565,8 @@ section('3l. 図解（目録の地図・始めた時期・窓の結果の地図�
       if (second !== b) bad.push('二年次の点 ' + second + ' / ' + b);
     }
     ['dg-works', 'dg-begun'].forEach((id) => {
-      if (!new RegExp('<svg [^>]*role="img" aria-labelledby="' + id + '-t ' + id + '-d"').test(html)) bad.push(id + '：役割と名');
-      if (!new RegExp('<title id="' + id + '-t">[^<]+</title><desc id="' + id + '-d">[^<]+</desc>').test(html)) bad.push(id + '：題と説明');
+      if (!new RegExp('<svg [^>]*role="img" aria-label="[^"]{12,}" aria-describedby="' + id + '-c"').test(html)) bad.push(id + '：役割と名');
+      if (!new RegExp('<title id="' + id + '-t">[^<]{12,}</title>').test(html)) bad.push(id + '：題');
       if (!new RegExp('<figcaption id="' + id + '-c">[^<]+</figcaption>').test(html)) bad.push(id + '：図の下の説明');
       if (!new RegExp('<div class="dg-scroll" tabindex="0" role="region" aria-labelledby="' + id + '-c">').test(html)) bad.push(id + '：横に送る枠にキーボードで届かない');
     });
@@ -1578,7 +1578,7 @@ section('3l. 図解（目録の地図・始めた時期・窓の結果の地図�
     catHtml.replace(/<g data-work="[^"]+">/, '<g>'),
     catHtml.replace(/ data-edge="[^"]+"/, ''),
     catHtml.replace(/学部一年次に始めたものが (\d+) 件/, (m, n) => '学部一年次に始めたものが ' + (Number(n) + 1) + ' 件'),
-    catHtml.replace(/<desc id="dg-works-d">[^<]+<\/desc>/, '<desc id="dg-works-d"></desc>'),
+    catHtml.replace(/<figcaption id="dg-works-c">[^<]+<\/figcaption>/, '<figcaption id="dg-works-c"></figcaption>'),
     catHtml.replace('<div class="dg-scroll" tabindex="0" role="region" aria-labelledby="dg-begun-c">', '<div class="dg-scroll">'),
   ].map(mapProblems);
   ok('壊して確かめる：作品の点・続きの線を一つ消す・時期の数を変える・説明を空にする・枠を届かなくする、のどれでも落ちる（' + mapBroken.filter((b) => b.length).length + ' / ' + mapBroken.length + '）', mapBroken.every((b) => b.length > 0));
@@ -1593,8 +1593,8 @@ section('3l. 図解（目録の地図・始めた時期・窓の結果の地図�
   };
   const figProblems = (html) => ['dg-gw-regions', 'dg-gw-dim'].flatMap((id) => {
     const bad = [];
-    if (!new RegExp('<svg [^>]*role="img" aria-labelledby="' + id + '-t ' + id + '-d"').test(html)) bad.push(id + '：図が無い');
-    if (!new RegExp('<desc id="' + id + '-d">[^<]{40,}</desc>').test(html)) bad.push(id + '：説明が無い');
+    if (!new RegExp('<svg [^>]*role="img" aria-label="[^"]{12,}" aria-describedby="' + id + '-c"').test(html)) bad.push(id + '：図が無い');
+    if (!new RegExp('<title id="' + id + '-t">[^<]{12,}</title>').test(html)) bad.push(id + '：題が無い');
     if (!new RegExp('<figcaption id="' + id + '-c">[^<]{40,}</figcaption>').test(html)) bad.push(id + '：図の下の説明が無い');
     return bad;
   });
@@ -1609,11 +1609,11 @@ section('3l. 図解（目録の地図・始めた時期・窓の結果の地図�
   ok('図解の CSS の色は頁の変数だけで、新しい色を作らない', colourLits(css).length === 0, colourLits(css).join(' '));
   ok('壊して確かめる：図解の CSS に #999 や rgba( を一つ混ぜると落ちる', colourLits(css + '.x{color:#999}').length > 0 && colourLits(css + '.x{box-shadow:0 0 1px rgba(0,0,0,.1)}').length > 0);
   const figBroken = [
-    figProblems(ja.replace(/<desc id="dg-gw-dim-d">[^<]+<\/desc>/, '<desc id="dg-gw-dim-d"></desc>')),
+    figProblems(ja.replace(/<title id="dg-gw-dim-t">[^<]+<\/title>/, '<title id="dg-gw-dim-t"></title>')),
     figProblems(ja.replace(/<svg [^>]*data-diagram="dg-gw-regions"/, '<svg')),
     figProblems(en.replace(/<figcaption id="dg-gw-regions-c">[^<]+<\/figcaption>/, '<figcaption id="dg-gw-regions-c"></figcaption>')),
   ];
-  ok('壊して確かめる：説明を空にする・図の役割を外す・図の下の説明を空にする、のどれでも落ちる（' + figBroken.filter((b) => b.length).length + ' / ' + figBroken.length + '）', figBroken.every((b) => b.length > 0));
+  ok('壊して確かめる：題を空にする・図の役割を外す・図の下の説明を空にする、のどれでも落ちる（' + figBroken.filter((b) => b.length).length + ' / ' + figBroken.length + '）', figBroken.every((b) => b.length > 0));
 })();
 
 section('4. この検査が名乗る件数');

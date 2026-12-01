@@ -10,7 +10,7 @@
  * 決まり
  * - 形は直線・長方形・円・道だけ。字形・写真・他所の図案を使わない。
  * - 色は頁の変数（--accent・--text・--muted・--faint・--line・--line-soft・--card）だけ。新しい色を作らない。
- * - どの図にも <title> と <desc> を置き、図の下に字の説明を置く。図が無くても本文は読める。
+ * - どの図にも題（<title> と aria-label）を置き、図の下に字の説明を置く（aria-describedby で結ぶ）。図が無くても本文は読める。
  */
 'use strict';
 
@@ -29,9 +29,9 @@ function css() {
     + '.dg-wide svg{min-width:34rem}'
     + '.dg-xl svg{min-width:56rem}'
     + '.dg figcaption{margin-top:.7rem;font-size:var(--fs-sm);line-height:1.8;color:var(--muted)}'
-    + '.dg text{fill:var(--text);font-size:13px}'
-    + '.dg .dg-s{fill:var(--muted);font-size:11.5px}'
-    + '.dg .dg-h{font-weight:600;font-size:13.5px}'
+    + '.dg text{fill:var(--text);font-size:.8125rem}'
+    + '.dg .dg-s{fill:var(--muted);font-size:.71875rem}'
+    + '.dg .dg-h{font-weight:600;font-size:.84375rem}'
     + '.dg .dg-axis,.dg .dg-tick{stroke:var(--line);stroke-width:1}'
     + '.dg .dg-grid{stroke:var(--line-soft);stroke-width:1}'
     + '.dg .dg-edge{fill:none;stroke:var(--accent);stroke-width:1.6}'
@@ -58,17 +58,17 @@ function figure(id, svg, caption, wide) {
 }
 
 function svgOpen(id, w, h, title, desc) {
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-t ${id}-d" data-diagram="${id}">`
-    + `<title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>`;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" aria-describedby="${id}-c" data-diagram="${id}">`
+    + `<title id="${id}-t">${esc(title)}</title>`;
 }
 
 /* ------------------------------------------------------------ 目録の地図 */
 
 const T = {
   ja: {
-    mapTitle: '作品の地図', mapCap: (n, e) => `作品 ${n} 件を種類ごとの列に並べ、印の濃さで状態を示しています。曲線は、ある作品が別の作品の続きであることを示し、${e} 本あります。下の表が同じ中身を字で持っています。`,
+    mapTitle: '作品の地図（種類と、続きの関係）', mapCap: (n, e) => `作品 ${n} 件を種類ごとの列に並べ、印の濃さで状態を示しています。曲線は、ある作品が別の作品の続きであることを示し、${e} 本あります。下の表が同じ中身を字で持っています。`,
     status: { running: '動いている', revising: '直している', maintenance: '保守', frozen: '凍結' },
-    tlTitle: '始めた時期', tlCap: (a, b, c) => `作品を、置いたリポジトリの最初のコミットの日付（無いものは記録の日付）に打っています。点線から右が学部二年次（2026 年 10 月から）です。学部一年次に始めたものが ${a} 件、二年次が ${b} 件、日付を確かめていないものが ${c} 件です。`,
+    tlTitle: '作品を始めた時期（最初のコミットの日付）', tlCap: (a, b, c) => `作品を、置いたリポジトリの最初のコミットの日付（無いものは記録の日付）に打っています。点線から右が学部二年次（2026 年 10 月から）です。学部一年次に始めたものが ${a} 件、二年次が ${b} 件、日付を確かめていないものが ${c} 件です。`,
     first: '学部一年次', second: '学部二年次',
   },
   en: {
@@ -180,7 +180,7 @@ function begunTimeline(src, lang, begunOf) {
   });
   out.push('</svg>');
   const cap = t.tlCap(a, b, undated);
-  return { svg: out.join('').replace('<desc id="dg-begun-d"></desc>', `<desc id="dg-begun-d">${esc(cap)}</desc>`), first: a, second: b, undated, caption: cap };
+  return { svg: out.join(''), first: a, second: b, undated, caption: cap };
 }
 
 /* ------------------------------------------------------------ 窓の結果の地図 */
