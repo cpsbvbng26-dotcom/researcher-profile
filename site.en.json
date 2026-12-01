@@ -134,7 +134,7 @@
     "foot": "foot"
   },
   "verification": {
-    "note": "How many checks, where, and when. All of them run in CI on every push. The first three are the core. This site's repository runs 2447 checks on every push.",
+    "note": "How many checks, where, and when. All of them run in CI on every push. The first three are the core. This site's repository runs 2452 checks on every push.",
     "groups": [
       {
         "id": "verify-software",
