@@ -1,58 +1,123 @@
 {
-  "_": "頁の下の欄に足す道（連絡・免責）と、中身が変わった日の見出し。設定の footerSet に言語の名を書いた頁にだけ出す。運営者は footer の欄（© の行）が名乗る。連絡先は GitHub の issue だけで、個人の連絡先は置かない（決めごと 9）。欄は一行に収めるので、道の名は短く書く（2026-11-12）。sitePages は、作者のサイトの頁にだけ出す同じサイトの頁への道で、page は根からの道（2026-11-22、デザインに関する法的な扱いの頁）。sns は、SNS だけは緩く運用していることを示す免責事項の節への道で、作者のサイトの頁にだけ出す（2026-11-30、利用者が求めた）。予想のサイトの欄は一字一句前のままにする。",
+  "_": "頁の下の欄に足す道（連絡・免責）と、中身が変わった日の見出し。設定の footerSet に言語の名を書いた頁にだけ出す。運営者は footer の欄（© の行）が名乗る。連絡先は GitHub の issue だけで、個人の連絡先は置かない（決めごと 9）。欄は一行に収めるので、道の名は短く書く（2026-11-12）。sitePages は、作者のサイトの頁にだけ出す同じサイトの頁への道で、page は根からの道（2026-11-22、デザインに関する法的な扱いの頁）。sns は、SNS だけは緩く運用していることを示す免責事項の節への道で、作者のサイトの頁にだけ出す（2026-11-30、利用者が求めた）。予想のサイトの欄は一字一句前のままにする。 sameName は、同姓同名の別の方と見分けるための一文で、どの頁の下の欄にも出す（2026-12-01、利用者が求めた）。{ORCID} の所が ORCID の記録への道になる。日本語と英語の文は、運営者のどのサイトでも一字一句同じにする。",
   "ja": {
     "links": [
-      { "label": "連絡", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose" },
-      { "label": "免責事項", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md" }
+      {
+        "label": "連絡",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose"
+      },
+      {
+        "label": "免責事項",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md"
+      }
     ],
     "sitePages": [
-      { "label": "デザインの法的な扱い", "page": "notes/design-legal.html" }
+      {
+        "label": "デザインの法的な扱い",
+        "page": "notes/design-legal.html"
+      }
     ],
-    "sns": { "label": "SNS だけは緩く運用しています", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md#sns-での発信" },
-    "updated": "最終更新"
+    "sns": {
+      "label": "SNS だけは緩く運用しています",
+      "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md#sns-での発信"
+    },
+    "updated": "最終更新",
+    "sameName": "このサイトの根本卓哉は、{ORCID} の根本卓哉です。同姓同名の別の方とは関係がありません。"
   },
   "en": {
     "links": [
-      { "label": "Contact", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose" },
-      { "label": "Disclaimer", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md" }
+      {
+        "label": "Contact",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose"
+      },
+      {
+        "label": "Disclaimer",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md"
+      }
     ],
     "sitePages": [
-      { "label": "Design: legal handling", "page": "notes/design-legal.en.html" }
+      {
+        "label": "Design: legal handling",
+        "page": "notes/design-legal.en.html"
+      }
     ],
-    "sns": { "label": "Only social media is run loosely", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
-    "updated": "Last changed"
+    "sns": {
+      "label": "Only social media is run loosely",
+      "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media"
+    },
+    "updated": "Last changed",
+    "sameName": "The Takuya Nemoto of this site is the holder of {ORCID}, and is unrelated to anyone else of the same name."
   },
   "de": {
     "links": [
-      { "label": "Kontakt", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose" },
-      { "label": "Haftungsausschluss (englisch)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md" }
+      {
+        "label": "Kontakt",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose"
+      },
+      {
+        "label": "Haftungsausschluss (englisch)",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md"
+      }
     ],
     "sitePages": [
-      { "label": "Design: rechtliche Behandlung (englisch)", "page": "notes/design-legal.en.html" }
+      {
+        "label": "Design: rechtliche Behandlung (englisch)",
+        "page": "notes/design-legal.en.html"
+      }
     ],
-    "sns": { "label": "Nur soziale Medien werden locker betrieben (englisch)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
-    "updated": "Zuletzt geändert"
+    "sns": {
+      "label": "Nur soziale Medien werden locker betrieben (englisch)",
+      "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media"
+    },
+    "updated": "Zuletzt geändert",
+    "sameName": "Der Takuya Nemoto dieser Website ist der Inhaber von {ORCID} und steht in keiner Verbindung zu anderen Personen gleichen Namens."
   },
   "fr": {
     "links": [
-      { "label": "Contact", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose" },
-      { "label": "Avertissement (en anglais)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md" }
+      {
+        "label": "Contact",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose"
+      },
+      {
+        "label": "Avertissement (en anglais)",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md"
+      }
     ],
     "sitePages": [
-      { "label": "Design : traitement juridique (en anglais)", "page": "notes/design-legal.en.html" }
+      {
+        "label": "Design : traitement juridique (en anglais)",
+        "page": "notes/design-legal.en.html"
+      }
     ],
-    "sns": { "label": "Seuls les réseaux sociaux sont gérés de façon souple (en anglais)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
-    "updated": "Dernière modification"
+    "sns": {
+      "label": "Seuls les réseaux sociaux sont gérés de façon souple (en anglais)",
+      "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media"
+    },
+    "updated": "Dernière modification",
+    "sameName": "Le Takuya Nemoto de ce site est le titulaire de {ORCID} et n'a aucun lien avec d'autres personnes du même nom."
   },
   "it": {
     "links": [
-      { "label": "Contatti", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose" },
-      { "label": "Esclusione di responsabilità (in inglese)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md" }
+      {
+        "label": "Contatti",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/issues/new/choose"
+      },
+      {
+        "label": "Esclusione di responsabilità (in inglese)",
+        "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md"
+      }
     ],
     "sitePages": [
-      { "label": "Design: trattamento giuridico (in inglese)", "page": "notes/design-legal.en.html" }
+      {
+        "label": "Design: trattamento giuridico (in inglese)",
+        "page": "notes/design-legal.en.html"
+      }
     ],
-    "sns": { "label": "Solo i social media sono gestiti in modo informale (in inglese)", "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media" },
-    "updated": "Ultima modifica"
+    "sns": {
+      "label": "Solo i social media sono gestiti in modo informale (in inglese)",
+      "url": "https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.en.md#social-media"
+    },
+    "updated": "Ultima modifica",
+    "sameName": "Il Takuya Nemoto di questo sito è il titolare di {ORCID} e non ha alcun legame con altre persone con lo stesso nome."
   }
 }

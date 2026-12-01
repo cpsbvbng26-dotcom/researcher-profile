@@ -583,6 +583,35 @@ section('3b. 作者のサイトの設定（五言語の日付・目標・頁の�
     ok('予想のサイトの頁には、SNS の扱いの道が出ない', gw.length > 0 && gw.indexOf('#social-media') < 0 && gw.indexOf('#sns-') < 0);
   }
 
+  /* 2026-12-01。利用者が求めた、同姓同名の別の方と見分ける一文。footer.json の sameName を五言語とも持ち、
+   * 日本語と英語は運営者のどのサイトでも一字一句同じ文。生成した頁（作者のサイトと予想のサイト）の下の欄に一つだけ出る。 */
+  {
+    const WANT = {
+      ja: 'このサイトの根本卓哉は、{ORCID} の根本卓哉です。同姓同名の別の方とは関係がありません。',
+      en: 'The Takuya Nemoto of this site is the holder of {ORCID}, and is unrelated to anyone else of the same name.',
+    };
+    const 一文 = (G) => ['ja', 'en', 'de', 'fr', 'it'].filter((l) => { const x = (G[l] || {}).sameName; return typeof x !== 'string' || x.split('{ORCID}').length !== 2 || (WANT[l] && x !== WANT[l]); });
+    const b = 一文(F);
+    ok('頁の下の欄の組（footer.json）が、五言語とも同姓同名を見分ける一文を持ち、日本語と英語はどのサイトとも同じ文である', b.length === 0, b.join(', '));
+    const 壊 = [Object.assign({}, F, { ja: Object.assign({}, F.ja, { sameName: undefined }) }),
+      Object.assign({}, F, { en: Object.assign({}, F.en, { sameName: F.en.sameName.replace('unrelated', 'not related') }) }),
+      Object.assign({}, F, { de: Object.assign({}, F.de, { sameName: F.de.sameName.replace('{ORCID}', 'ORCID') }) })].map(一文);
+    const gen2 = (cfg, overlay) => {
+      const o = fs.mkdtempSync(path.join(require('os').tmpdir(), 'rp-same-'));
+      try {
+        execFileSync(process.execPath, [path.join(ROOT, 'build.js')], { env: Object.assign({}, process.env, { PROFILE_CONFIG: path.join(ROOT, cfg), PROFILE_OUT: o }, overlay ? { PROFILE_OVERLAY: path.join(ROOT, overlay) } : {}), stdio: 'pipe' });
+        return fs.readFileSync(path.join(o, 'index.html'), 'utf8');
+      } catch (e) { return ''; }
+    };
+    const A = '<a href="https://orcid.org/0009-0000-1406-0547" target="_blank" rel="noopener">ORCID 0009-0000-1406-0547</a>';
+    const 出ない = [['site.json', 'ja'], ['site.fr.json', 'fr'], ['golden-window.en.json', 'en', 'golden-window.site.json']].filter(([c, l, o]) => {
+      const f = (/<footer>[\s\S]*?<\/footer>/.exec(gen2(c, o)) || [''])[0];
+      return f.split('<span class="same-name">').length !== 2 || f.indexOf(F[l].sameName.replace(/'/g, "'").split('{ORCID}')[0] + A) < 0;
+    }).map(([c]) => c);
+    ok('生成した頁（トップの日仏と予想のサイトの三本）の下の欄に、同姓同名を見分ける一文が ORCID の道つきで一つだけ出る', 出ない.length === 0, 出ない.join(', '));
+    ok('壊して確かめる：日本語の一文を外す・英語の一文を変える・独語の ORCID の置き場を消すのどれでも落ちる', 壊.every((x) => x.length > 0));
+  }
+
   /* 所属は「ZEN大学」／「ZEN University」だけを書く。肩書きでは書かない（決めごと 6、2026-11-11）。 */
   const 所属 = [];
   ['site.json', 'site.en.json', 'cv.json'].forEach((f) => {
