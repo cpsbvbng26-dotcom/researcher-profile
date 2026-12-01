@@ -1500,6 +1500,151 @@ section('3h. Wikidata の項目（2026-11-16）');
      + (breaks.length + 1 - missed.length) + ' / ' + (breaks.length + 1) + '）', Boolean(docs[論文]) && missed.length === 0, missed.join(' / '));
 })();
 
+section('3l. 図解（目録の地図・始めた時期・窓の結果の地図・次元の曲線）');
+(() => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const crypto = require('crypto');
+  const dg = require(path.join(ROOT, 'diagrams.js'));
+  const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog.json'), 'utf8'));
+  const DIM = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'gw-dimension.json'), 'utf8'));
+
+  /* 次元：partial でない点は、根を解き直した値が写しの値と 5e-6 以内で合う。partial の点は、挙げた n だけの根が写しの値より小さい（足りない項がある）。 */
+  const dimProblems = (data) => {
+    const bad = [];
+    data.rows.forEach((r) => {
+      const s = dg.dimension(r.delta, r.A);
+      if (r.partial) { if (!(s < r.dim)) bad.push('partial なのに合う ' + r.delta); }
+      else if (!(Math.abs(s - r.dim) < 5e-6)) bad.push('根が合わない ' + r.delta + '：' + s.toFixed(6) + ' / ' + r.dim);
+    });
+    const ds = data.rows.map((r) => r.delta);
+    if (ds.some((d, i) => i && d <= ds[i - 1])) bad.push('δ が増える順でない');
+    if (ds.some((d) => !(d > 1 / dg.PHI && d < 2 / 3))) bad.push('窓の外の点');
+    const ss = data.rows.filter((r) => !r.partial).map((r) => dg.dimension(r.delta, r.A));
+    if (ss.some((v, i) => i && v <= ss[i - 1])) bad.push('次元が増えない（命題 9 と食い違う）');
+    return bad;
+  };
+  const dimNow = dimProblems(DIM);
+  ok('次元の曲線の点ごとに Σ δ^(ns) = 1 の根を解き直すと、写しの値と合い、δ について増える', dimNow.length === 0, dimNow.join(' / '));
+  const sib = path.join(ROOT, '..', 'golden-window-resolution', DIM.source.path);
+  if (fs.existsSync(sib)) {
+    const h = crypto.createHash('sha256').update(fs.readFileSync(sib)).digest('hex');
+    ok('次元の写しの元（兄弟の golden-window-resolution の CSV）の SHA-256 が記録と同じ', h === DIM.source.sha256, h);
+  } else {
+    ok('次元の写しの元の SHA-256 を記録している（兄弟のリポジトリが無いので中身とは突き合わせない）', /^[0-9a-f]{64}$/.test(DIM.source.sha256));
+  }
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const dimBroken = [
+    (() => { const d = clone(DIM); d.rows[2].dim += 0.001; return d; })(),
+    (() => { const d = clone(DIM); d.rows[1].A = [1, 10]; return d; })(),
+    (() => { const d = clone(DIM); d.rows.forEach((r) => { delete r.partial; }); return d; })(),
+    (() => { const d = clone(DIM); d.rows.reverse(); return d; })(),
+  ].map(dimProblems);
+  ok('壊して確かめる：値を 0.001 ずらす・n を替える・partial を外す・順を逆にする、のどれでも落ちる（' + dimBroken.filter((b) => b.length).length + ' / ' + dimBroken.length + '）', dimBroken.every((b) => b.length > 0));
+
+  /* 窓の結果の地図：帯の区切りと命題が、頁の図のスクリプト（golden-window.js）の文と同じ。 */
+  const gwjs = fs.readFileSync(path.join(ROOT, 'golden-window.js'), 'utf8');
+  const regionProblems = (R, js) => {
+    const bad = [];
+    const want = [[0.45, 0.5, '4', 'below'], [0.5, 1 / dg.PHI, '5', 'two'], [1 / dg.PHI, 2 / 3, '6・8・9', 'window'], [2 / 3, 0.75, '5', 'full']];
+    if (R.length !== want.length) return ['帯の数 ' + R.length];
+    R.forEach((g, i) => {
+      const [a, b, p, key] = want[i];
+      if (Math.abs(g.from - a) > 1e-12 || Math.abs(g.to - b) > 1e-12) bad.push('区切り ' + i);
+      if (g.prop !== p) bad.push('命題 ' + i);
+      const line = (new RegExp("^\\s*" + key + ": '([^']*)'", 'm').exec(js) || [])[1] || '';
+      p.split('・').forEach((n) => { if (!line.includes('Proposition ' + n)) bad.push('頁の文に命題 ' + n + ' が無い（' + key + '）'); });
+      if (!g.ja || !g.en || g.ja.length !== g.en.length) bad.push('日英の行 ' + i);
+    });
+    return bad;
+  };
+  const regNow = regionProblems(dg.GW_REGIONS, gwjs);
+  ok('窓の結果の地図の帯と命題が、頁の図の文（golden-window.js）と同じ区切り・同じ命題', regNow.length === 0, regNow.join(' / '));
+  const regBroken = [
+    regionProblems(dg.GW_REGIONS.map((g, i) => (i === 1 ? Object.assign({}, g, { to: 0.62 }) : g)), gwjs),
+    regionProblems(dg.GW_REGIONS.map((g, i) => (i === 2 ? Object.assign({}, g, { prop: '6・8' }) : g)), gwjs),
+    regionProblems(dg.GW_REGIONS.slice(0, 3), gwjs),
+    regionProblems(dg.GW_REGIONS, gwjs.replace('(Proposition 4)', '(Proposition 3)')),
+  ];
+  ok('壊して確かめる：区切りをずらす・命題を抜く・帯を減らす・頁の文の命題を替える、のどれでも落ちる（' + regBroken.filter((b) => b.length).length + ' / ' + regBroken.length + '）', regBroken.every((b) => b.length > 0));
+
+  /* 目録の地図と始めた時期：組んだ頁で、点・線・時期の数が catalog.json と合う。図には字の説明がある。 */
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dg-cat-'));
+  let catHtml = '', catEn = '';
+  try {
+    execFileSync('node', [path.join(ROOT, 'build_catalog.js')], { env: Object.assign({}, process.env, { CATALOG_OUT: tmp }), stdio: 'pipe' });
+    catHtml = fs.readFileSync(path.join(tmp, 'catalog.html'), 'utf8');
+    catEn = fs.readFileSync(path.join(tmp, 'catalog.en.html'), 'utf8');
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  const mapProblems = (html) => {
+    const bad = [];
+    const works = (html.match(/data-work="/g) || []).length, edges = [...html.matchAll(/data-edge="([^"]+)"/g)].map((m) => m[1]);
+    const cont = SRC.works.filter((w) => w.continues).map((w) => w.id).sort();
+    if (works !== SRC.works.length) bad.push('作品の点 ' + works + ' / ' + SRC.works.length);
+    if (JSON.stringify(edges.slice().sort()) !== JSON.stringify(cont)) bad.push('続きの線 ' + edges.join(','));
+    SRC.works.filter((w) => w.continues).forEach((w) => { if (!dg.continuesTargets(SRC, w).length) bad.push('続けた先が無い ' + w.id); });
+    const begun = (html.match(/data-begun="/g) || []).length;
+    const m = /学部一年次に始めたものが (\d+) 件、二年次が (\d+) 件、日付を確かめていないものが (\d+) 件|Begun in the first year: (\d+); in the second: (\d+); date not checked: (\d+)/.exec(html);
+    if (!m) bad.push('始めた時期の数の説明が無い');
+    else {
+      const [a, b, c] = (m[1] ? m.slice(1, 4) : m.slice(4, 7)).map(Number);
+      if (a + b !== begun || a + b + c !== SRC.works.length) bad.push('始めた時期の数 ' + [a, b, c].join('/') + '・点 ' + begun);
+      const split = SRC.years.secondYearFrom;
+      const second = [...html.matchAll(/data-date="([\d-]+)"/g)].filter((x) => x[1] >= split).length;
+      if (second !== b) bad.push('二年次の点 ' + second + ' / ' + b);
+    }
+    ['dg-works', 'dg-begun'].forEach((id) => {
+      if (!new RegExp('<svg [^>]*role="img" aria-label="[^"]{12,}" aria-describedby="' + id + '-c"').test(html)) bad.push(id + '：役割と名');
+      if (!new RegExp('<title id="' + id + '-t">[^<]{12,}</title>').test(html)) bad.push(id + '：題');
+      if (!new RegExp('<figcaption id="' + id + '-c">[^<]+</figcaption>').test(html)) bad.push(id + '：図の下の説明');
+      if (!new RegExp('<div class="dg-scroll" tabindex="0" role="region" aria-labelledby="' + id + '-c">').test(html)) bad.push(id + '：横に送る枠にキーボードで届かない');
+    });
+    return bad;
+  };
+  const mapNow = mapProblems(catHtml).concat(mapProblems(catEn).map((x) => 'en：' + x));
+  ok('目録の地図と始めた時期が、作品・続き・最初のコミットの日付と合い、字の説明とキーボードで届く枠を持つ（日英）', mapNow.length === 0, mapNow.join(' / '));
+  const mapBroken = [
+    catHtml.replace(/<g data-work="[^"]+">/, '<g>'),
+    catHtml.replace(/ data-edge="[^"]+"/, ''),
+    catHtml.replace(/学部一年次に始めたものが (\d+) 件/, (m, n) => '学部一年次に始めたものが ' + (Number(n) + 1) + ' 件'),
+    catHtml.replace(/<figcaption id="dg-works-c">[^<]+<\/figcaption>/, '<figcaption id="dg-works-c"></figcaption>'),
+    catHtml.replace('<div class="dg-scroll" tabindex="0" role="region" aria-labelledby="dg-begun-c">', '<div class="dg-scroll">'),
+  ].map(mapProblems);
+  ok('壊して確かめる：作品の点・続きの線を一つ消す・時期の数を変える・説明を空にする・枠を届かなくする、のどれでも落ちる（' + mapBroken.filter((b) => b.length).length + ' / ' + mapBroken.length + '）', mapBroken.every((b) => b.length > 0));
+
+  /* 窓の頁：二つの図が日英の頁にあり、字の説明を持ち、色は頁の変数だけ。 */
+  const gwPage = (cfg) => {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'dg-gw-'));
+    try {
+      execFileSync('node', [path.join(ROOT, 'build.js')], { env: Object.assign({}, process.env, { PROFILE_CONFIG: path.join(ROOT, cfg), PROFILE_OUT: out }), stdio: 'pipe' });
+      return fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    } finally { fs.rmSync(out, { recursive: true, force: true }); }
+  };
+  const figProblems = (html) => ['dg-gw-regions', 'dg-gw-dim'].flatMap((id) => {
+    const bad = [];
+    if (!new RegExp('<svg [^>]*role="img" aria-label="[^"]{12,}" aria-describedby="' + id + '-c"').test(html)) bad.push(id + '：図が無い');
+    if (!new RegExp('<title id="' + id + '-t">[^<]{12,}</title>').test(html)) bad.push(id + '：題が無い');
+    if (!new RegExp('<figcaption id="' + id + '-c">[^<]{40,}</figcaption>').test(html)) bad.push(id + '：図の下の説明が無い');
+    return bad;
+  });
+  const ja = gwPage('golden-window.json'), en = gwPage('golden-window.en.json');
+  const pts = (html) => (html.match(/<circle class="dg-pt"/g) || []).length;
+  const want = DIM.rows.filter((r) => !r.partial).length;
+  const figNow = figProblems(ja).concat(figProblems(en).map((x) => 'en：' + x));
+  if (pts(ja) !== want || pts(en) !== want) figNow.push('次元の点 ' + pts(ja) + '・' + pts(en) + ' / ' + want);
+  ok('窓の頁（日英）に、結果の地図と次元の曲線があり、どちらも字の説明を持ち、点の数が写しと合う', figNow.length === 0, figNow.join(' / '));
+  const css = dg.css();
+  const colourLits = (c) => c.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch)\(|\b(?:black|white|gray|grey|red|blue|green)\b/g) || [];
+  ok('図解の CSS の色は頁の変数だけで、新しい色を作らない', colourLits(css).length === 0, colourLits(css).join(' '));
+  ok('壊して確かめる：図解の CSS に #999 や rgba( を一つ混ぜると落ちる', colourLits(css + '.x{color:#999}').length > 0 && colourLits(css + '.x{box-shadow:0 0 1px rgba(0,0,0,.1)}').length > 0);
+  const figBroken = [
+    figProblems(ja.replace(/<title id="dg-gw-dim-t">[^<]+<\/title>/, '<title id="dg-gw-dim-t"></title>')),
+    figProblems(ja.replace(/<svg [^>]*data-diagram="dg-gw-regions"/, '<svg')),
+    figProblems(en.replace(/<figcaption id="dg-gw-regions-c">[^<]+<\/figcaption>/, '<figcaption id="dg-gw-regions-c"></figcaption>')),
+  ];
+  ok('壊して確かめる：題を空にする・図の役割を外す・図の下の説明を空にする、のどれでも落ちる（' + figBroken.filter((b) => b.length).length + ' / ' + figBroken.length + '）', figBroken.every((b) => b.length > 0));
+})();
+
 section('4. この検査が名乗る件数');
 (() => {
   const total = pass + failures.length + 1;
