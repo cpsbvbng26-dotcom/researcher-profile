@@ -4,7 +4,7 @@
   "initials": "TN",
   "lang": "ja",
   "title": "CV | 根本卓哉",
-  "description": "修了証・オープンバッジ 7 件と、学習領域と、外部プロフィールを並べた頁です。各カードから発行機関の検証ページを開けます。",
+  "description": "修了証・オープンバッジ 10 件と、学習領域と、外部プロフィールを並べた頁です。各カードから発行機関の検証ページを開けます。",
   "siteUrl": "https://cpsbvbng26-dotcom.vercel.app/cv.html",
   "ogCard": "https://cpsbvbng26-dotcom.vercel.app/og/",
   "accent": "#8a6a3d",
@@ -82,6 +82,32 @@
           "issuer": "東北大学",
           "verify": "バッジを確認",
           "url": "https://www.openbadge-global.com/ns/portal/openbadge/public/assertions/detail/cDB4elE1ejd1UDBLZGx6d1NWV2Y5Zz09"
+        }
+      ]
+    },
+    {
+      "name": "Claude Academy",
+      "items": [
+        {
+          "code": "Completion badge",
+          "title": "Claude 101",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/249194a7e64202ce619e86d26a02ba77"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency: Framework and foundations",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/b5a2db1fc432d3e922a73df35decefa2"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI capabilities and limitations",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/9fd2ff005939386d6ebf485ab55fae23"
         }
       ]
     }
@@ -256,7 +282,7 @@
   "labels": {
     "eyebrow": "CV",
     "credentials": "修了証",
-    "credentialsNote": "各カードから発行機関の検証ページを開けます。",
+    "credentialsNote": "各カードから発行機関の検証ページを開けます。Claude Academy の 3 件は、学部二年次の 2026 年 12 月に得たものです。最後のクイズに答えるときに、言語モデルの補助を使っています。",
     "areas": "学習領域",
     "links": "リンク",
     "verify": "証明書を確認",
@@ -355,6 +381,39 @@
             },
             "url": "https://www.openbadge-global.com/ns/portal/openbadge/public/assertions/detail/cDB4elE1ejd1UDBLZGx6d1NWV2Y5Zz09",
             "dateCreated": "2026-03"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Claude 101",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/249194a7e64202ce619e86d26a02ba77",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency: Framework and foundations",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/b5a2db1fc432d3e922a73df35decefa2",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI capabilities and limitations",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/9fd2ff005939386d6ebf485ab55fae23",
+            "dateCreated": "2026-12"
           }
         ]
       }
