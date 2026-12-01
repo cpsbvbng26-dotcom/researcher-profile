@@ -267,7 +267,12 @@ function renderFooterExtra(profile) {
          timelineOf(profile) ? path.join(ROOT, timelineOf(profile).file) : null]);
     if (d) links.push(`<span class="updated">${esc(set.updated)} <time datetime="${d}">${d}</time></span>`);
   }
-  return links.length ? '\n    <span class="foot-links">' + links.join(' · ') + '</span>' : '';
+  const ORCID = 'https://orcid.org/0009-0000-1406-0547';
+  /* 同姓同名の別の方と見分ける一文（2026-12-01、利用者が求めた）。どの頁の下の欄にも、欄の道の後ろに一行で出す。 */
+  const same = set.sameName
+    ? '\n    <span class="same-name">' + esc(set.sameName).replace('{ORCID}', `<a href="${ORCID}"${linkAttrs(ORCID)}>ORCID 0009-0000-1406-0547</a>`) + '</span>'
+    : '';
+  return (links.length ? '\n    <span class="foot-links">' + links.join(' · ') + '</span>' : '') + same;
 }
 
 /* 使っている部品の分だけ、スタイルを足す。**使わない頁のスタイルは一字一句前と同じ。**
@@ -287,7 +292,9 @@ function extraCss(profile) {
   }
   if (profile.footerSet) {
     out.push('.foot-links { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }',
-      '.foot-links a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }');
+      '.foot-links a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }',
+      '.same-name { flex-basis: 100%; }',
+      '.same-name a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }');
   }
   if (profile.filter && arr(profile.filter.items).length) {
     const ids = arr(profile.filter.items).map((i) => i.id);
