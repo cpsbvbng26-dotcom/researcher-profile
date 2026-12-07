@@ -893,11 +893,25 @@ section('3g. 作者のサイトの意匠（帯・飾り・年表・色・字）'
   ok('壊して確かめる：字・読み上げ・外の画像のどれを混ぜても落ちる（' + svgBroken.filter((b) => b.length).length + ' / ' + svgBroken.length + '）',
      svgBroken.every((b) => b.length > 0));
 
-  /* ロゴの寸法から描いたものが、ロゴの寸法どおりか。favicon.svg との一字一句の照合は、兄弟を読める
-   * cpsbvbng26-dotcom の check_ecosystem.js が見る。ここでは、飾りの枠の比がロゴの枠の比であることを見る。 */
-  ok('飾りの枠の比が、ロゴの枠の比（太さ ' + design.LOGO.frame.stroke + ' / 内寸 ' + (design.LOGO.size - 2 * design.LOGO.frame.inset) + '）から取られている',
+  /* 銘の寸法から描いたものが、銘の寸法どおりか。ロゴ（紋章）と favicon.svg との一字一句の照合は、兄弟を読める
+   * cpsbvbng26-dotcom の check_ecosystem.js が見る。ここでは、飾りの枠の比が銘の枠の比であることを見る。
+   * 2026-12-07 にロゴを竜と剣の紋章に替えた。銘と飾りの比は、それまでのロゴの数のまま残した。 */
+  ok('飾りの枠の比が、銘の枠の比（太さ ' + design.LOGO.frame.stroke + ' / 内寸 ' + (design.LOGO.size - 2 * design.LOGO.frame.inset) + '）から取られている',
      Math.abs(design.FRAME_RATIO - design.LOGO.frame.stroke / (design.LOGO.size - 2 * design.LOGO.frame.inset)) < 1e-12
-     && design.logoSvg().indexOf('stroke-width="' + design.LOGO.frame.stroke + '"') >= 0);
+     && design.sealSvg().indexOf('stroke-width="' + design.LOGO.frame.stroke + '"') >= 0);
+  /* ロゴは紋章で、字も外への参照も持たない。題と、型・道・長方形だけで組む。 */
+  {
+    const ロゴの問題 = (logo) => {
+      const tags = [...new Set([...logo.matchAll(/<([a-zA-Z]+)/g)].map((m) => m[1]))];
+      const bad = tags.filter((t) => ['svg', 'title', 'defs', 'linearGradient', 'stop', 'path', 'g', 'rect'].indexOf(t) < 0);
+      if (/href|https?:\/\/(?!www\.w3\.org\/2000\/svg)|font/i.test(logo)) bad.push('外への参照か書体');
+      return bad;
+    };
+    const logo = design.logoSvg();
+    ok('ロゴ（竜と剣の紋章）が、題と型・道・長方形だけで組まれ、字も外への参照も持たない', ロゴの問題(logo).length === 0, ロゴの問題(logo).join(', '));
+    const 壊 = [logo.replace('</svg>', '<text>TN</text></svg>'), logo.replace('</svg>', '<image href="https://example.org/a.png"/></svg>')].map(ロゴの問題);
+    ok('壊して確かめる：ロゴに字か外の画像を足すと落ちる（' + 壊.filter((x) => x.length).length + ' / ' + 壊.length + '）', 壊.every((x) => x.length > 0));
+  }
 
   /* 当たる頁と当たらない頁。作者のサイトの設定は全部当たり、予想のサイトの重ねる設定のあとは当たらない。 */
   const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
