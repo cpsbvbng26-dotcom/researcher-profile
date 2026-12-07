@@ -7,15 +7,15 @@
  *
  * **数は全部ここで式から出す。**手で並べない。
  * - 帯と節の飾り：区間を三つに分けて両端の二つを残す操作を繰り返した列（カントール集合の作り方）。
- *   残す長さの比は 1/φ² = 2 − φ である。予想のサイトのロゴ（trinity-operator/site/favicon.svg）の
- *   「窓の枠と、一段ごとに隙間で二つに割れる三段の帯」と同じ作り方で、ロゴは比を 0.38 に丸めている。
+ *   残す長さの比は 1/φ² = 2 − φ である。2026-12-06 までの予想のサイトのロゴ（窓の枠と、一段ごとに隙間で
+ *   二つに割れる三段の帯。比を 0.38 に丸めていた）と同じ作り方である。ロゴは 2026-12-07 に竜と剣の紋章に替えた。
  *   飾りであって、予想の集合 T_δ の図ではない（T_δ の図は golden-window.js が描く）。
  * - 最初の画面の右肩：黄金比の長方形を正方形で切り分け、四分の一の円弧をつないだ渦。
  *
  * 決まり
  * - 形は長方形と道（path：直線と円弧）だけで描く。字形・写真・他所の図案を使わない。
- * - 色は、頁の変数（--accent・--line・--line-soft）と、ロゴの二色（墨 #161a23・金 #c9a13b）だけ。
- *   ロゴの二色は明暗どちらでも同じにする。trinity-operator の check_site.py が favicon.svg の色と突き合わせる。
+ * - 色は、頁の変数（--accent・--line・--line-soft）と、意匠の二色（墨 #161a23・金 #c9a13b）だけ。
+ *   二色は明暗どちらでも同じにする。trinity-operator の check_site.py が favicon.svg の竜の縁取りと盾の縁の色と突き合わせる。
  * - 飾りは読み上げない（aria-hidden）。飾りが無くても、CSS が無くても、本文はそのまま読める。
  * - 文面は変えない。予想の状態・命題・注の字は、頁の設定のまま出る。
  */
@@ -26,8 +26,16 @@ const PHI = (1 + Math.sqrt(5)) / 2;
 /* 残す長さの比。1/φ² = 2 − φ。 */
 const KEEP = 2 - PHI;
 
-/* ロゴの二色。trinity-operator/site/favicon.svg の塗りと同じ（向こうの検査が突き合わせる）。 */
+/* 意匠の二色。墨 #161a23 と金 #c9a13b。trinity-operator/site/favicon.svg の紋章の、竜の縁取りと盾の縁と同じ（向こうの検査が突き合わせる）。 */
 const LOGO = { ink: '#161a23', gold: '#c9a13b' };
+
+/* ロゴ。2026-12-07 に、作者のサイトと同じ竜と剣の紋章を、紺の盾で描くことにした。形の数は design.js の CREST にある。
+ * 予想のサイトは頁と画像を合わせた重さに上限があるので、濃淡を置かない平らな紋章にする。 */
+const CREST_COLORS = { title: 'The golden-window conjecture', prefix: 'gw-', field: ['#13254a', LOGO.ink], metal: ['#e3c06a', '#b8862b'],
+  border: LOGO.gold, flat: { f: '#13254a', g: '#d9b45c', b: '#d9dfe8' } };
+function logoSvg() {
+  return require('./design.js').crestSvg(CREST_COLORS);
+}
 
 const r2 = (v) => Math.round(v * 100) / 100;
 
@@ -215,4 +223,4 @@ function applies(profile) {
   return typeof (profile && profile.siteUrl) === 'string' && profile.siteUrl.indexOf(SITE) === 0;
 }
 
-module.exports = { SITE, PHI, KEEP, LOGO, BAND, ORN, SPIRAL, PLATE, WINDOW, TOKENS, cantor, spiral, spiralPole, bandSvg, ornamentSvg, sealSvg, css, applies };
+module.exports = { SITE, PHI, KEEP, LOGO, CREST_COLORS, logoSvg, BAND, ORN, SPIRAL, PLATE, WINDOW, TOKENS, cantor, spiral, spiralPole, bandSvg, ornamentSvg, sealSvg, css, applies };

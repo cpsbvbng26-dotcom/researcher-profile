@@ -6,7 +6,8 @@
  * ここを呼び、頁に入った SVG が同じ数から描いたものと一字一句同じかを見る。
  *
  * 決まり
- * - 形は長方形と多角形だけで描く。ロゴ（favicon.svg）と同じ作り方である。字形・写真・他所の図案を使わない。
+ * - 飾りの形は長方形と多角形だけで描く。字形・写真・他所の図案を使わない。
+ *   ロゴ（favicon.svg）は 2026-12-07 から竜と剣の紋章で、道（path）も使う。字形・写真・他所の図案は使わない。
  * - 書体は端末にあるものだけ。字のファイルを置かず、外から読まない。
  * - 色は二組だけ。頁の指し色（--accent）と、ロゴそのものの二色（墨 #16161a・金 #b08d57）である。
  *   ロゴの二色は明暗どちらでも同じにする。ロゴが明暗で色を変えないのと同じである。
@@ -21,8 +22,8 @@
 
 const SITE = 'https://cpsbvbng26-dotcom.vercel.app/';
 
-/* ロゴの寸法。cpsbvbng26-dotcom/favicon.svg と同じ数である（横断の検査が突き合わせる）。
- * favicon.svg は手で置いたもので、ここから作り直してはいない。数を写して、飾りの比をここから取る。 */
+/* 銘の寸法。2026-12-06 までのロゴ（T と N を組んだ図形）の数である。
+ * 2026-12-07 にロゴを竜と剣の紋章に替えた。頁の銘と飾りの比は、この数のまま残す。 */
 const LOGO = {
   size: 48, radius: 9, ink: '#16161a', gold: '#b08d57',
   frame: { inset: 7, stroke: 3, radius: 2 },
@@ -36,16 +37,55 @@ const FRAME_RATIO = LOGO.frame.stroke / (LOGO.size - 2 * LOGO.frame.inset);   //
 
 const r2 = (v) => Math.round(v * 100) / 100;
 
+/* ロゴ。竜と剣の紋章（2026-12-07）。盾の中に、後ろ脚で立つ竜が前脚で剣を握る。240 の格子で描く。
+ * cpsbvbng26-dotcom/favicon.svg と一字一句同じである（横断の検査が突き合わせる）。
+ * 予想のサイトの紋章（trinity-operator/site/favicon.svg）も、同じ形を紺の地で描く（golden-window-design.js）。 */
+const CREST = {
+  size: 240,
+  shield: 'M30 22H210V112C210 168 172 202 120 222C68 202 30 168 30 112Z',
+  border: 9,
+  art: 'translate(122 117) scale(.72) translate(-147 -121)',
+  dragon: 'M64 50L96 38L110 34L148 6L124 36L162 20L132 44C140 56 140 74 150 88C154 94 158 97 162 98C166 82 170 68 178 56L228 10C220 26 218 36 224 46L238 46C224 56 220 68 226 80L236 86C220 92 212 102 214 114L220 122C204 120 192 124 186 132C190 144 190 156 186 164C204 174 226 190 224 210C222 226 204 234 186 228L176 236L174 222L162 226L170 214C184 218 204 218 206 206C208 192 196 184 180 182L178 192C176 200 172 206 168 210L162 214L150 216L156 211L144 210L156 206L162 202C164 194 160 186 154 180C146 174 140 166 138 156L120 152L102 154L96 150L104 147L96 143L112 141C122 140 128 134 130 128L118 120L100 122L94 118L102 114L94 110L110 108C120 106 126 102 128 96C122 88 116 78 112 66L98 68L88 72L82 68L74 70L68 64L80 60L70 56Z',
+  ribs: 'M178 56L224 46M178 56L226 80M178 56L214 114',
+  eye: 'M100 44L114 41L108 48Z',
+  spines: 'M139 60L150 56L143 68ZM144 76L156 74L148 84ZM152 90L163 90L157 97Z',
+  blade: 'M86 14L92 28V158H80V28Z',
+  fuller: 'M86 28V158',
+  guard: 'M56 156C66 160 106 160 116 156L112 166C102 163 70 163 60 166Z',
+  grip: [82, 166, 8, 30],
+  pommel: 'M86 196L95 206L86 216L77 206Z',
+  steel: ['#ffffff', '#d9dfe8', '#8b95a7'],
+};
+/* t.flat があれば、濃淡（linearGradient）を置かず、地（f）・金（g）・鋼（b）を一色ずつで塗る。
+ * 予想のサイトは頁と画像の重さに上限があり、画素の版を軽くするために平らな紋章を使う（2026-12-07）。 */
+function crestSvg(t) {
+  const C = CREST, id = (s) => t.prefix + s;
+  const paint = (k) => (t.flat ? t.flat[k] : 'url(#' + id(k) + ')');
+  const defs = t.flat ? '' : '<defs>'
+    + '<linearGradient id="' + id('f') + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.field[0] + '"/><stop offset="1" stop-color="' + t.field[1] + '"/></linearGradient>'
+    + '<linearGradient id="' + id('g') + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.metal[0] + '"/><stop offset="1" stop-color="' + t.metal[1] + '"/></linearGradient>'
+    + '<linearGradient id="' + id('b') + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + C.steel[0] + '"/><stop offset=".5" stop-color="' + C.steel[1] + '"/><stop offset="1" stop-color="' + C.steel[2] + '"/></linearGradient>'
+    + '</defs>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + C.size + ' ' + C.size + '">'
+    + '<title>' + t.title + '</title>' + defs
+    + '<path d="' + C.shield + '" fill="' + paint('f') + '" stroke="' + t.border + '" stroke-width="' + C.border + '" stroke-linejoin="round"/>'
+    + '<g transform="' + C.art + '">'
+    + '<path d="' + C.blade + '" fill="' + paint('b') + '"/><path d="' + C.fuller + '" stroke="' + C.steel[2] + '" stroke-width="1.2"/>'
+    + '<path d="' + C.guard + '" fill="' + paint('g') + '"/>'
+    + '<rect x="' + C.grip[0] + '" y="' + C.grip[1] + '" width="' + C.grip[2] + '" height="' + C.grip[3] + '" rx="2" fill="' + paint('g') + '"/>'
+    + '<path d="' + C.pommel + '" fill="' + paint('g') + '"/>'
+    + '<path d="' + C.dragon + '" fill="' + paint('g') + '" stroke="' + t.field[1] + '" stroke-width="2.2" stroke-linejoin="round"/>'
+    + '<path d="' + C.ribs + '" stroke="' + t.field[1] + '" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>'
+    + '<path d="' + C.eye + '" fill="' + t.field[1] + '"/>'
+    + '<path d="' + C.spines + '" fill="' + paint('g') + '"/>'
+    + '</g></svg>';
+}
+
+/* 作者のサイトの紋章の色。紅の地に金。 */
+const CREST_COLORS = { title: 'Takuya Nemoto', prefix: 'tn-', field: ['#8f1022', '#3d0610'], metal: ['#ffe7a3', '#b8862b'], border: '#dcb65f' };
+
 function logoSvg() {
-  const f = LOGO.frame, s = LOGO.size;
-  const rect = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${LOGO.gold}"/>`;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + s + ' ' + s + '">'
-    + '<title>' + LOGO.title + '</title>'
-    + `<rect width="${s}" height="${s}" rx="${LOGO.radius}" fill="${LOGO.ink}"/>`
-    + `<rect x="${f.inset}" y="${f.inset}" width="${s - 2 * f.inset}" height="${s - 2 * f.inset}" rx="${f.radius}" fill="none" stroke="${LOGO.gold}" stroke-width="${f.stroke}"/>`
-    + LOGO.bars.map((b) => rect(...b)).join('')
-    + `<polygon points="${LOGO.slant.map((p) => p.join(',')).join(' ')}" fill="${LOGO.gold}"/>`
-    + '</svg>';
+  return crestSvg(CREST_COLORS);
 }
 
 /* 銘。最初の画面の右肩に、ロゴの枠と字の形を線の色で薄く置く。地の墨は敷かない。
@@ -345,4 +385,4 @@ function applies(profile) {
   return typeof (profile && profile.siteUrl) === 'string' && profile.siteUrl.indexOf(SITE) === 0;
 }
 
-module.exports = { SITE, LOGO, BAND, ORN, BAR, GOLDEN, PHI, TOKENS, FRAME_RATIO, fibWord, bandCells, goldenSquares, logoSvg, sealSvg, bandSvg, goldenSvg, ornamentSvg, barSvg, css, applies };
+module.exports = { SITE, LOGO, CREST, CREST_COLORS, crestSvg, BAND, ORN, BAR, GOLDEN, PHI, TOKENS, FRAME_RATIO, fibWord, bandCells, goldenSquares, logoSvg, sealSvg, bandSvg, goldenSvg, ornamentSvg, barSvg, css, applies };
