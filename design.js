@@ -56,26 +56,31 @@ const CREST = {
   pommel: 'M86 196L95 206L86 216L77 206Z',
   steel: ['#ffffff', '#d9dfe8', '#8b95a7'],
 };
+/* t.flat があれば、濃淡（linearGradient）を置かず、地（f）・金（g）・鋼（b）を一色ずつで塗る。
+ * 予想のサイトは頁と画像の重さに上限があり、画素の版を軽くするために平らな紋章を使う（2026-12-07）。 */
 function crestSvg(t) {
   const C = CREST, id = (s) => t.prefix + s;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + C.size + ' ' + C.size + '">'
-    + '<title>' + t.title + '</title><defs>'
+  const paint = (k) => (t.flat ? t.flat[k] : 'url(#' + id(k) + ')');
+  const defs = t.flat ? '' : '<defs>'
     + '<linearGradient id="' + id('f') + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.field[0] + '"/><stop offset="1" stop-color="' + t.field[1] + '"/></linearGradient>'
     + '<linearGradient id="' + id('g') + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.metal[0] + '"/><stop offset="1" stop-color="' + t.metal[1] + '"/></linearGradient>'
     + '<linearGradient id="' + id('b') + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + C.steel[0] + '"/><stop offset=".5" stop-color="' + C.steel[1] + '"/><stop offset="1" stop-color="' + C.steel[2] + '"/></linearGradient>'
-    + '</defs>'
-    + '<path d="' + C.shield + '" fill="url(#' + id('f') + ')" stroke="' + t.border + '" stroke-width="' + C.border + '" stroke-linejoin="round"/>'
+    + '</defs>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + C.size + ' ' + C.size + '">'
+    + '<title>' + t.title + '</title>' + defs
+    + '<path d="' + C.shield + '" fill="' + paint('f') + '" stroke="' + t.border + '" stroke-width="' + C.border + '" stroke-linejoin="round"/>'
     + '<g transform="' + C.art + '">'
-    + '<path d="' + C.blade + '" fill="url(#' + id('b') + ')"/><path d="' + C.fuller + '" stroke="' + C.steel[2] + '" stroke-width="1.2"/>'
-    + '<path d="' + C.guard + '" fill="url(#' + id('g') + ')"/>'
-    + '<rect x="' + C.grip[0] + '" y="' + C.grip[1] + '" width="' + C.grip[2] + '" height="' + C.grip[3] + '" rx="2" fill="url(#' + id('g') + ')"/>'
-    + '<path d="' + C.pommel + '" fill="url(#' + id('g') + ')"/>'
-    + '<path d="' + C.dragon + '" fill="url(#' + id('g') + ')" stroke="' + t.field[1] + '" stroke-width="2.2" stroke-linejoin="round"/>'
+    + '<path d="' + C.blade + '" fill="' + paint('b') + '"/><path d="' + C.fuller + '" stroke="' + C.steel[2] + '" stroke-width="1.2"/>'
+    + '<path d="' + C.guard + '" fill="' + paint('g') + '"/>'
+    + '<rect x="' + C.grip[0] + '" y="' + C.grip[1] + '" width="' + C.grip[2] + '" height="' + C.grip[3] + '" rx="2" fill="' + paint('g') + '"/>'
+    + '<path d="' + C.pommel + '" fill="' + paint('g') + '"/>'
+    + '<path d="' + C.dragon + '" fill="' + paint('g') + '" stroke="' + t.field[1] + '" stroke-width="2.2" stroke-linejoin="round"/>'
     + '<path d="' + C.ribs + '" stroke="' + t.field[1] + '" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>'
     + '<path d="' + C.eye + '" fill="' + t.field[1] + '"/>'
-    + '<path d="' + C.spines + '" fill="url(#' + id('g') + ')"/>'
+    + '<path d="' + C.spines + '" fill="' + paint('g') + '"/>'
     + '</g></svg>';
 }
+
 /* 作者のサイトの紋章の色。紅の地に金。 */
 const CREST_COLORS = { title: 'Takuya Nemoto', prefix: 'tn-', field: ['#8f1022', '#3d0610'], metal: ['#ffe7a3', '#b8862b'], border: '#dcb65f' };
 
