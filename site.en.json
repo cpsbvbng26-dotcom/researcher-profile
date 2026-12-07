@@ -370,6 +370,13 @@
       "title": "trinity-operator",
       "summary": "The operator from the three papers above, implemented without restricting Q to a permutation or the coefficients to a uniform scalar. Convergence is governed by the spectral radius; the operator-norm condition the papers impose is stronger than it needs to be. 29 checks, including an example whose error swells to 11.8× before it converges, 51 more on the construction that repairs the broken argument, and 81 on a staged outlook that drops one assumption at a time.",
       "verify": "View on GitHub"
+    },
+    {
+      "url": "https://tenki-kenri-ryu.vercel.app/",
+      "code": "Site / creative",
+      "title": "A created martial art",
+      "summary": "The pages of a martial art that Takuya Nemoto created. It is not research. It does not encourage violence, and it is not affiliated with any school or organisation.",
+      "verify": "Open"
     }
   ],
   "blocks": [
