@@ -4,7 +4,7 @@
   "initials": "TN",
   "lang": "ja",
   "title": "CV | 根本卓哉",
-  "description": "修了証・オープンバッジ 11 件と、学習領域と、外部プロフィールを並べた頁です。各カードから発行機関の検証ページを開けます。",
+  "description": "修了証・オープンバッジ 29 件と、学習領域と、外部プロフィールを並べた頁です。各カードから発行機関の検証ページを開けます。",
   "siteUrl": "https://cpsbvbng26-dotcom.vercel.app/cv.html",
   "ogCard": "https://cpsbvbng26-dotcom.vercel.app/og/",
   "accent": "#8a6a3d",
@@ -114,6 +114,132 @@
           "issuer": "Anthropic",
           "verify": "バッジを確認",
           "url": "https://academy.claude.com/verify/9fd2ff005939386d6ebf485ab55fae23"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Building effective human-agent teams (beta)",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/57ce5ddaca059eff1f0bc7cd7b258617"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Claude Code 101",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/fc3732b5daeec7d23339b5f3cf6c6a3f"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Claude Platform 101",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/5bb6cdf36def33155be9bda1cbf17b44"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Introduction to Claude Cowork",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/0665b5cdaff31e93196a6136f04b5bf8"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Introduction to Claude Tag",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/bd8e89248a1c6724becef94d621d999f"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Claude Code in action",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/6032303d681736b5670bbbf7922257c3"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Introduction to Model Context Protocol",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/ae3d9f748943066fd5b60a1320636530"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Model Context Protocol: Advanced topics",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/2d6f68b6ca38ab3e40160d443f31d195"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/7b730b5026d896aff5b425cfa05a6f0d"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for builders",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/0d0513abcf2e4d46a44d909d73b72d80"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for creative work",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/d654b0bceb069255b7d841968dd89a11"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for educators",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/8493e0016a5a2ed14c39dcc6041e5f8b"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for pK–12 educators",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/839d73d5883dc779f4c41d9dcc3bd470"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Teaching AI Fluency",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/f68799a339114b67c465582915348ba8"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for nonprofits",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/1ef17c9e246434a8302639900ffe807b"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for small businesses",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/e189633211edc0929694d48cce2f4cf5"
+        },
+        {
+          "code": "Completion badge",
+          "title": "AI Fluency for students",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/6a46c9ad8c10e2b668a83084b8213ea8"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Building with the Claude API",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/61b6ce81c8b0e5a1a553312c63af60fc"
         }
       ]
     }
@@ -288,7 +414,7 @@
   "labels": {
     "eyebrow": "CV",
     "credentials": "修了証",
-    "credentialsNote": "各カードから発行機関の検証ページを開けます。Claude Academy の 3 件は、学部二年次の 2026 年 12 月に得たものです。最後のクイズに答えるときに、言語モデルの補助を使っています。",
+    "credentialsNote": "各カードから発行機関の検証ページを開けます。Claude Academy の 21 件は、学部二年次の 2026 年 12 月に得たものです。2026-12-01 に得たものは、最後のクイズに答えるときに、言語モデルの補助を使っています。2026-12-02 以降に得たものは、補助を使ったかどうかを記録していません。",
     "areas": "学習領域",
     "links": "リンク",
     "verify": "証明書を確認",
@@ -430,6 +556,204 @@
               "name": "Anthropic"
             },
             "url": "https://academy.claude.com/verify/9fd2ff005939386d6ebf485ab55fae23",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Building effective human-agent teams (beta)",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/57ce5ddaca059eff1f0bc7cd7b258617",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Claude Code 101",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/fc3732b5daeec7d23339b5f3cf6c6a3f",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Claude Platform 101",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/5bb6cdf36def33155be9bda1cbf17b44",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Introduction to Claude Cowork",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/0665b5cdaff31e93196a6136f04b5bf8",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Introduction to Claude Tag",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/bd8e89248a1c6724becef94d621d999f",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Claude Code in action",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/6032303d681736b5670bbbf7922257c3",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Introduction to Model Context Protocol",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/ae3d9f748943066fd5b60a1320636530",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Model Context Protocol: Advanced topics",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/2d6f68b6ca38ab3e40160d443f31d195",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/7b730b5026d896aff5b425cfa05a6f0d",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for builders",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/0d0513abcf2e4d46a44d909d73b72d80",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for creative work",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/d654b0bceb069255b7d841968dd89a11",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for educators",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/8493e0016a5a2ed14c39dcc6041e5f8b",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for pK–12 educators",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/839d73d5883dc779f4c41d9dcc3bd470",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Teaching AI Fluency",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/f68799a339114b67c465582915348ba8",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for nonprofits",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/1ef17c9e246434a8302639900ffe807b",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for small businesses",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/e189633211edc0929694d48cce2f4cf5",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI Fluency for students",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/6a46c9ad8c10e2b668a83084b8213ea8",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Building with the Claude API",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/61b6ce81c8b0e5a1a553312c63af60fc",
             "dateCreated": "2026-12"
           }
         ]
