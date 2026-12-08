@@ -471,7 +471,14 @@
           "name": "ZEN University"
         },
         "name": "Takuya Nemoto",
-        "alternateName": "根本卓哉",
+        "alternateName": [
+        "根本卓哉",
+        "根本 卓哉",
+        "Nemoto Takuya"
+      ],
+      "givenName": "Takuya",
+      "familyName": "Nemoto",
+      "birthDate": "2001-01-18",
         "url": "https://cpsbvbng26-dotcom.vercel.app/",
         "identifier": {
           "@type": "PropertyValue",
