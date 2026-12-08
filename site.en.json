@@ -476,6 +476,7 @@
         "根本 卓哉",
         "Nemoto Takuya"
       ],
+      "description": "Japanese undergraduate student and author of preprints in philosophy and game theory",
       "givenName": "Takuya",
       "familyName": "Nemoto",
       "birthDate": "2001-01-18",
@@ -486,6 +487,9 @@
           "value": "https://orcid.org/0009-0000-1406-0547"
         },
         "knowsAbout": [
+        "Philosophy",
+        "Existential philosophy",
+        "Game theory",
           "Computer science",
           "Artificial intelligence",
           "Machine learning",
