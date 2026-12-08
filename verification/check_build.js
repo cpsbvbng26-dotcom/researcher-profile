@@ -735,8 +735,8 @@ section('3c. 見た目の決まり（字・幅・色・印刷・写真・最初�
     .map((f) => [f, J(f)]).filter(([, o]) => o.name && o.lang === 'ja' && /vercel\.app/.test(o.siteUrl || ''))
     .map(([f, o]) => [f, 一文(o.leadHtml || o.lead || o.taglineHtml || o.tagline)])
     .filter(([, x]) => !何か.test(x));
-  const 論文 = J('papers.json').papers.filter((p) => !/(論文|史料ノート)です。$/.test(一文(p.ja.summary))).map((p) => p.slug);
-  ok('日本語の頁の最初の一文が、その頁が何かを言う（〜の頁です・目録です・一覧です、論文の頁は〜論文です）',
+  const 論文 = J('papers.json').papers.filter((p) => !/(論文|史料ノート|数学的な試み)です。$/.test(一文(p.ja.summary))).map((p) => p.slug);
+  ok('日本語の頁の最初の一文が、その頁が何かを言う（〜の頁です・目録です・一覧です、論文の頁は〜論文です・数学的な試みです）',
      外れ.length === 0 && 論文.length === 0, 外れ.map(([f, x]) => f + '「' + x + '」').concat(論文).join(' / '));
 })();
 
