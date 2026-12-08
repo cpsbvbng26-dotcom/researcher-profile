@@ -1659,6 +1659,25 @@ section('3l. 図解（目録の地図・始めた時期・窓の結果の地図�
   ok('壊して確かめる：題を空にする・図の役割を外す・図の下の説明を空にする、のどれでも落ちる（' + figBroken.filter((b) => b.length).length + ' / ' + figBroken.length + '）', figBroken.every((b) => b.length > 0));
 })();
 
+section('3z. CV の修了証の注が名乗る Claude Academy の件数（2026-12-08）');
+/* 決めごと 5。cv.json の credentialsNote が書く Claude Academy の件数を、同じ設定の Claude Academy の群のカードの数と突き合わせる。 */
+(() => {
+  const cv = JSON.parse(fs.readFileSync(path.join(ROOT, 'cv.json'), 'utf8'));
+  const find = (o, f) => { if (o && typeof o === 'object') { if (f(o)) return o; for (const v of Object.values(o)) { const r = find(v, f); if (r) return r; } } return null; };
+  const 数え = (c) => {
+    const g = find(c, (o) => o.name === 'Claude Academy' && Array.isArray(o.items));
+    const note = (find(c, (o) => typeof o.credentialsNote === 'string') || {}).credentialsNote || '';
+    const m = /Claude Academy の (\d+) 件は/.exec(note);
+    return { 群: g ? g.items.length : -1, 注: m ? Number(m[1]) : -2 };
+  };
+  const r = 数え(cv);
+  ok('CV の注が名乗る Claude Academy の件数（' + r.注 + '）が、群のカードの数（' + r.群 + '）と合う', r.群 === r.注, '');
+  const 壊 = JSON.parse(JSON.stringify(cv));
+  find(壊, (o) => o.name === 'Claude Academy' && Array.isArray(o.items)).items.pop();
+  const b = 数え(壊);
+  ok('壊して確かめる：群からカードを一枚外すと、件数が合わなくなる', b.群 !== b.注, '');
+})();
+
 section('4. この検査が名乗る件数');
 (() => {
   const total = pass + failures.length + 1;
