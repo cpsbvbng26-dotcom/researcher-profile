@@ -244,7 +244,7 @@
   "papers": [
     {
       "url": "https://doi.org/10.5281/zenodo.22058624",
-      "code": "プレプリント / 英語",
+      "code": "数学的な試み / 英語",
       "title": "Trinity-Infinity Framework, Series I",
       "subtitle": "A Conceptual Model with Illustrative Applications in Game Theory, Mathematical Logic, and Mechanical Engineering",
       "summary": "三要素の再帰作用素が一意の不動点へ幾何収束することを証明し、ゲーム理論・論理学・工学への接続を、証明済みの結果・既知の結果・類推に区別して示します。",
@@ -254,14 +254,14 @@
       "catalogId": "trinity-infinity-series-i",
       "locations": [
         {
-          "name": "このサイトの論文ページ",
+          "name": "このサイトの頁",
           "url": "./papers/trinity-infinity-series-i.html"
         }
       ]
     },
     {
       "url": "https://doi.org/10.5281/zenodo.22058777",
-      "code": "プレプリント / 英語",
+      "code": "数学的な試み / 英語",
       "title": "Trinity-Infinity Framework, Series II",
       "subtitle": "Extended Formalization and Further Illustrative Applications",
       "summary": "混合率を座標ごとに変えても不動点の一意性が保たれることを示し、均衡利得集合の特徴づけとばね系の完全な計算例を加えます。",
@@ -271,7 +271,7 @@
       "catalogId": "trinity-infinity-series-ii",
       "locations": [
         {
-          "name": "このサイトの論文ページ",
+          "name": "このサイトの頁",
           "url": "./papers/trinity-infinity-series-ii.html"
         },
         {
@@ -282,7 +282,7 @@
     },
     {
       "url": "https://doi.org/10.5281/zenodo.22058964",
-      "code": "プレプリント / 英語",
+      "code": "数学的な試み / 英語",
       "title": "Trinity-Infinity Framework, Series III",
       "subtitle": "Beyond Three — A Generalization and Retrospective",
       "summary": "収束定理が三要素を必要としないこと（任意の n ≥ 2 で成立）を示し、この系列が何を確立し、何を撤回したかを回顧します。",
@@ -292,7 +292,7 @@
       "catalogId": "trinity-infinity-series-iii",
       "locations": [
         {
-          "name": "このサイトの論文ページ",
+          "name": "このサイトの頁",
           "url": "./papers/trinity-infinity-series-iii.html"
         }
       ]
@@ -664,9 +664,9 @@
     "refute": "どうすれば覆るか",
     "verification": "検証",
     "withdrawn": "撤回と、直せなかったこと",
-    "papers": "論文",
+    "papers": "数学的な試みとプロジェクト",
     "papersNote": {
-      "html": "Trinity-Infinity Series I–III。<strong>この三篇が監査の対象です。</strong>査読は受けていません。三篇が収束の条件として置いた仮定は必要以上に強く、そのことは <a href=\"./trinity.html\">作用素のページ</a> でその場で確かめられます。"
+      "html": "Trinity-Infinity Series I–III。<strong>この三篇が監査の対象です。</strong>三篇は、論文ではなく、数学的な試みとして扱います（2026-12-08 に決めました）。査読は受けていません。三篇が収束の条件として置いた仮定は必要以上に強く、そのことは <a href=\"./trinity.html\">作用素のページ</a> でその場で確かめられます。"
     },
     "works": "制作物",
     "worksNote": "監査する側の道具と、監査された側の実装です。",
