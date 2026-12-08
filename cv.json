@@ -4,7 +4,7 @@
   "initials": "TN",
   "lang": "ja",
   "title": "CV | 根本卓哉",
-  "description": "修了証・オープンバッジ 30 件と、学習領域と、外部プロフィールを並べた頁です。各カードから発行機関の検証ページを開けます。",
+  "description": "修了証・オープンバッジ 31 件と、学習領域と、外部プロフィールを並べた頁です。各カードから発行機関の検証ページを開けます。",
   "siteUrl": "https://cpsbvbng26-dotcom.vercel.app/cv.html",
   "ogCard": "https://cpsbvbng26-dotcom.vercel.app/og/",
   "accent": "#8a6a3d",
@@ -247,6 +247,13 @@
           "issuer": "Anthropic",
           "verify": "バッジを確認",
           "url": "https://academy.claude.com/verify/23f96169c666046906b71b39eaa3a116"
+        },
+        {
+          "code": "Completion badge",
+          "title": "Introduction to evals",
+          "issuer": "Anthropic",
+          "verify": "バッジを確認",
+          "url": "https://academy.claude.com/verify/c3d05b405b2e9ed4d271609fc5c27ac0"
         }
       ]
     }
@@ -421,7 +428,7 @@
   "labels": {
     "eyebrow": "CV",
     "credentials": "修了証",
-    "credentialsNote": "各カードから発行機関の検証ページを開けます。Claude Academy の 22 件は、学部二年次の 2026 年 12 月に得たものです。どれも、最後のクイズに答えるときに、言語モデルの補助を使っています。",
+    "credentialsNote": "各カードから発行機関の検証ページを開けます。Claude Academy の 23 件は、学部二年次の 2026 年 12 月に得たものです。どれも、最後のクイズに答えるときに、言語モデルの補助を使っています。",
     "areas": "学習領域",
     "links": "リンク",
     "verify": "証明書を確認",
@@ -772,6 +779,17 @@
               "name": "Anthropic"
             },
             "url": "https://academy.claude.com/verify/23f96169c666046906b71b39eaa3a116",
+            "dateCreated": "2026-12"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Introduction to evals",
+            "credentialCategory": "certificate",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Anthropic"
+            },
+            "url": "https://academy.claude.com/verify/c3d05b405b2e9ed4d271609fc5c27ac0",
             "dateCreated": "2026-12"
           }
         ]
