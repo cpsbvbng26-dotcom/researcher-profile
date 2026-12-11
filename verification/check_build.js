@@ -480,7 +480,7 @@ section('3b. 作者のサイトの設定（五言語の日付・目標・頁の�
   Object.entries(LANGS).forEach(([f, l]) => {
     const p = J(f).profile || {};
     const a = Array.isArray(p.aims) ? p.aims : [];
-    /* 2026-11-19 に Georgia Tech の OMSCS での修士号を足して三つにした（所有者が決めた）。 */
+    /* 2026-11-19 に Georgia Tech の OMSCS での修士号を足して三つにした（所有者が決めた）。2026-12-11 に OMSCS をやめ、経営学修士（MBA）に替えた（三つのまま）。 */
     if (a.length !== 3) aimBad.push(f + ' の目標が ' + a.length);
     a.forEach((x, i) => {
       if (!x || typeof x !== 'object' || !x.text || !x.when) aimBad.push(f + ' の ' + (i + 1) + ' つ目に、何をもって達成とするかが無い');
