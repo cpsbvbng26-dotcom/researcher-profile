@@ -48,13 +48,13 @@
     ],
     "aims": [
       {
-        "text": "Obtenir un MBA (master en administration des affaires)",
-        "when": "Quand le master est délivré",
+        "text": "Une fois les frais de scolarité mis de côté, obtenir un doctorat en ontologie appliquée (Applied Ontology) par le programme doctoral en ligne de la University at Buffalo, puis exercer comme chercheur indépendant",
+        "when": "Quand le doctorat est délivré",
         "status": "Non atteint"
       },
       {
-        "text": "Une fois les frais de scolarité mis de côté, obtenir un doctorat en ontologie appliquée (Applied Ontology) par le programme doctoral en ligne de la University at Buffalo, puis exercer comme chercheur indépendant",
-        "when": "Quand le doctorat est délivré",
+        "text": "Obtenir un MBA (master en administration des affaires)",
+        "when": "Quand le master est délivré",
         "status": "Non atteint"
       },
       {

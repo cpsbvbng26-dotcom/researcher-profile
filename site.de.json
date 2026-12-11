@@ -48,13 +48,13 @@
     ],
     "aims": [
       {
-        "text": "Einen Master of Business Administration (MBA) erwerben",
-        "when": "Wenn der Masterabschluss verliehen ist",
+        "text": "Sobald die Studiengebühren angespart sind, über das Online-Promotionsprogramm der University at Buffalo in Applied Ontology promovieren und danach als unabhängiger Forscher arbeiten",
+        "when": "Wenn der Doktorgrad verliehen ist",
         "status": "Nicht erreicht"
       },
       {
-        "text": "Sobald die Studiengebühren angespart sind, über das Online-Promotionsprogramm der University at Buffalo in Applied Ontology promovieren und danach als unabhängiger Forscher arbeiten",
-        "when": "Wenn der Doktorgrad verliehen ist",
+        "text": "Einen Master of Business Administration (MBA) erwerben",
+        "when": "Wenn der Masterabschluss verliehen ist",
         "status": "Nicht erreicht"
       },
       {
