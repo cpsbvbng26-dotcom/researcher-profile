@@ -481,15 +481,15 @@ section('3b. 作者のサイトの設定（五言語の日付・目標・頁の�
     const p = J(f).profile || {};
     const a = Array.isArray(p.aims) ? p.aims : [];
     /* 2026-11-19 に Georgia Tech の OMSCS での修士号を足して三つにした（所有者が決めた）。2026-12-11 に OMSCS をやめ、経営学修士（MBA）に替えた（三つのまま）。
-     * 2026-12-14 に、利用者が博士号と経営学修士の目標を外した。残るのは個人事業主の一つである。 */
-    if (a.length !== 1) aimBad.push(f + ' の目標が ' + a.length);
+     * 2026-12-14 に、利用者が博士号の目標を外した。経営学修士は残す（同じ日に利用者が決め直した）。残るのは経営学修士と個人事業主の二つである。 */
+    if (a.length !== 2) aimBad.push(f + ' の目標が ' + a.length);
     a.forEach((x, i) => {
       if (!x || typeof x !== 'object' || !x.text || !x.when) aimBad.push(f + ' の ' + (i + 1) + ' つ目に、何をもって達成とするかが無い');
       else if (!STATUS[l].includes(x.status)) aimBad.push(f + ' の ' + (i + 1) + ' つ目の状態が ' + x.status);
     });
     if (!Array.isArray(p.aimsStatusLabel) || p.aimsStatusLabel.length !== 3) aimBad.push(f + ' の表の見出し');
   });
-  ok('五つの言語の目標が一つずつあり、達成とする時と状態の欄を持つ', aimBad.length === 0, aimBad.join(' / '));
+  ok('五つの言語の目標が二つずつあり、達成とする時と状態の欄を持つ', aimBad.length === 0, aimBad.join(' / '));
 
   /* 328・379. **頁の下の欄。**作者のサイトの頁は、運営（© の行）・連絡・免責への道と、
    * 中身が変わった日を出す。連絡は GitHub の issue だけで、個人の連絡先を置かない。 */
