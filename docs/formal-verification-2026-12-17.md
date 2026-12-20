@@ -11,7 +11,7 @@
   同値を含む核 12 定理をそれぞれ証明しました。
 - F* 2026.12.06、SPARK（GNATprove FSF 16.2.0）、CBMC 6.11.0、KLEE 3.2 でも、
   識別子の同一性を含む仕様核を検証しました。CBMC は有界モデル検査で
-  36 properties が成功し、KLEE は記号実行で assert 14 件にエラーはなく
+  36 properties が成功し、KLEE は記号実行で assert のどれにもエラーはなく
   30,720 paths が完了しました。KLEE は演繹的な証明ではありません。
 - Frama-C/WP 26.1 では、49 goals のうち 47 goals を証明し、2 goals が
   Unknown のまま未証明です。未証明の 2 goals は errata の項目に関する
