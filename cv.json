@@ -376,6 +376,11 @@
           "name": "ORKG",
           "note": "論文の主張を構造化した知識グラフ",
           "url": "https://orkg.org/u/82a7b4bb-37c0-4aaf-a6fd-13165a894046"
+        },
+        {
+          "name": "MathOverflow",
+          "note": "研究の水準の数学の質問と回答の場",
+          "url": "https://mathoverflow.net/users/606715"
         }
       ]
     },
