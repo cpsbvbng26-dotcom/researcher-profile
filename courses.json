@@ -3,9 +3,8 @@
   "_なぜ": "同じ一覧を四つの設定に写すと、科目が増えた日に写し忘れる。**源を一つにして、合計は数えさせる。**",
   "_使い方": "科目が増えたらここに一行足す。ページを作り直したあと、cpsbvbng26-dotcom で node verification/update_readme_courses.js を走らせると README も揃う。",
   "_現在": "asOf は、この一覧がどの時点のものかを示す。科目を足したら同じ日に直す。",
-  "asOf": "2026-09-17",
+  "asOf": "2026-12-23",
   "groups": [
-    
     {
       "id": "online",
       "name": "ZEN大学 知能情報社会学部 知能情報社会学科",
@@ -62,6 +61,14 @@
         {
           "name": "経済入門",
           "nameEn": "Introduction to Economics",
+          "category": "必修",
+          "categoryEn": "required",
+          "credits": 2,
+          "grade": "C"
+        },
+        {
+          "name": "現代社会と数学",
+          "nameEn": "Mathematics in Contemporary Society",
           "category": "必修",
           "categoryEn": "required",
           "credits": 2,
@@ -144,6 +151,30 @@
           "nameEn": "Applied Machine Translation (Law)",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "credits": 2,
+          "grade": "D"
+        },
+        {
+          "name": "機械翻訳実践（英語読解・作文）",
+          "nameEn": "Applied Machine Translation (English Reading and Writing)",
+          "category": "選択必修",
+          "categoryEn": "required elective",
+          "credits": 2,
+          "grade": "C"
+        },
+        {
+          "name": "世界が変わる編集力",
+          "nameEn": "Editing Skills That Change the World",
+          "category": "選択",
+          "categoryEn": "elective",
+          "credits": 2,
+          "grade": "C"
+        },
+        {
+          "name": "科学哲学",
+          "nameEn": "Philosophy of Science",
+          "category": "選択",
+          "categoryEn": "elective",
           "credits": 2,
           "grade": "D"
         }
