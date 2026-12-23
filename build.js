@@ -157,6 +157,40 @@ function courseTotal(items, en) {
 }
 
 
+/* 科目区分ごとの残り。**数は行から数える。**
+ * from のある行（どちらの区分でもよい分）は、from の区分で必要分を超えた単位を数える。 */
+function remainingByDivision(items, reqs) {
+  const earned = {};
+  items.forEach((c) => { if (c.division) earned[c.division] = (earned[c.division] || 0) + (Number(c.credits) || 0); });
+  const need = {};
+  reqs.forEach((r) => { if (!r.from.length) need[r.division] = r.credits; });
+  return reqs.map((r) => {
+    const done = r.from.length
+      ? r.from.reduce((n, k) => n + Math.max(0, (earned[k] || 0) - (need[k] || 0)), 0)
+      : (earned[r.division] || 0);
+    const counted = Math.min(done, r.credits);
+    return { label: r.label, need: r.credits, done: counted, left: r.credits - counted };
+  });
+}
+
+function renderRemaining(h) {
+  const reqs = arr(h.requirements);
+  if (!reqs.length) return '';
+  const rows = remainingByDivision(arr(h.courses), reqs);
+  const sum = (k) => rows.reduce((n, r) => n + r[k], 0);
+  const L = h.en
+    ? { cap: 'Credits left by division', div: 'Division', need: 'Needed', done: 'Earned', left: 'Left', total: 'Total' }
+    : { cap: '科目区分ごとの残り', div: '科目区分', need: '必要', done: '修得', left: '残り', total: '合計' };
+  const tr = (r) => `<tr data-need="${r.need}" data-done="${r.done}" data-left="${r.left}"><td>${esc(r.label)}</td><td>${r.need}</td><td>${r.done}</td><td>${r.left}</td></tr>`;
+  return `<p class="path-remaining-label">${esc(L.cap)}</p>`
+    + '<table class="aims-table path-remaining">'
+    + `<thead><tr><th scope="col">${esc(L.div)}</th><th scope="col">${esc(L.need)}</th><th scope="col">${esc(L.done)}</th><th scope="col">${esc(L.left)}</th></tr></thead>`
+    + '<tbody>' + rows.map(tr).join('')
+    + tr({ label: L.total, need: sum('need'), done: sum('done'), left: sum('left') })
+    + '</tbody></table>'
+    + (h.requirementsNote ? `<p class="path-remaining-note">${esc(h.requirementsNote)}</p>` : '');
+}
+
 function renderProfile(p, idsHtml) {
   if (!p) return '';
   const rows = arr(p.history).map((h, i, all) => {
@@ -175,7 +209,8 @@ function renderProfile(p, idsHtml) {
             + `data-grade="${esc(c.grade || '')}">${esc(c.name)}`
             + (c.category ? `<i>${esc(c.category)}</i>` : '')
             + (c.grade ? `<b>${esc(c.grade)}</b>` : '') + '</li>').join('')
-        + '</ul>';
+        + '</ul>'
+        + renderRemaining(h);
     }
     return `      <li${now ? ' class="path-now"' : ''}>`
       + `<span class="path-name">${esc(h.name)}</span>`
@@ -1072,11 +1107,22 @@ function build() {
       items: arr(g.items).map((c) => ({
         name: en ? (c.nameEn || c.name) : c.name,
         category: en ? (c.categoryEn || c.category) : c.category,
+        /* 科目区分（導入・基礎・展開）。科目属性（category）とは別の分け方。 */
+        division: c.division,
+        divisionLabel: en ? (c.divisionEn || c.division) : c.division,
         credits: c.credits,
         /* 評語はそのまま運ぶ。**言語で置き換えない。**
          * 発行元が印字した一文字である。訳せば別の尺度に見える。 */
         grade: c.grade,
       })),
+      /* 卒業要件の内訳。**残りは手で書かない。**行の division から数える。 */
+      requirements: arr(g.requirements).map((r) => ({
+        division: r.division,
+        label: en ? (r.divisionEn || r.division) : r.division,
+        credits: Number(r.credits) || 0,
+        from: arr(r.from),
+      })),
+      requirementsNote: en ? (g.requirementsNoteEn || '') : (g.requirementsNote || ''),
     }));
     const asOf = asOfLabel(src.asOf, en);
     groups.forEach((g) => { g.en = en; g.asOf = asOf; });
@@ -1087,6 +1133,8 @@ function build() {
       const g = groups.find((x) => x.id === h.coursesGroup);
       if (!g) throw new Error('courses.json に無い群を指しています: ' + h.coursesGroup);
       h.courses = g.items;
+      h.requirements = g.requirements;
+      h.requirementsNote = g.requirementsNote;
       h.en = en;
       h.asOf = asOf;
     });
