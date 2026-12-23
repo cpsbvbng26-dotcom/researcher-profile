@@ -15,6 +15,8 @@
           "nameEn": "Introduction to the Humanities and Social Sciences",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "B"
         },
@@ -23,6 +25,8 @@
           "nameEn": "IT Literacy",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "C"
         },
@@ -31,6 +35,8 @@
           "nameEn": "Academic Literacy",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "P"
         },
@@ -39,6 +45,8 @@
           "nameEn": "Using Digital Tools",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "B"
         },
@@ -47,6 +55,8 @@
           "nameEn": "Multilingual IT Communication",
           "category": "必修",
           "categoryEn": "required",
+          "division": "基礎",
+          "divisionEn": "basic",
           "credits": 2,
           "grade": "B"
         },
@@ -55,6 +65,8 @@
           "nameEn": "Applied Practice in Artificial Intelligence",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "C"
         },
@@ -63,6 +75,8 @@
           "nameEn": "Introduction to Economics",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "C"
         },
@@ -71,6 +85,8 @@
           "nameEn": "Mathematics in Contemporary Society",
           "category": "必修",
           "categoryEn": "required",
+          "division": "導入",
+          "divisionEn": "introductory",
           "credits": 2,
           "grade": "C"
         },
@@ -79,6 +95,8 @@
           "nameEn": "Introduction to Information Security",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "基礎",
+          "divisionEn": "basic",
           "credits": 2,
           "grade": "C"
         },
@@ -87,6 +105,8 @@
           "nameEn": "History of Mathematics",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "基礎",
+          "divisionEn": "basic",
           "credits": 2,
           "grade": "B"
         },
@@ -95,6 +115,8 @@
           "nameEn": "Introduction to Publishing on the Internet",
           "category": "選択",
           "categoryEn": "elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "A"
         },
@@ -103,6 +125,8 @@
           "nameEn": "Internet Culture through the History of Derivative Works",
           "category": "選択",
           "categoryEn": "elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "B"
         },
@@ -111,6 +135,8 @@
           "nameEn": "A History of the Japanese Game Industry",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "C"
         },
@@ -119,6 +145,8 @@
           "nameEn": "Business Management",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "基礎",
+          "divisionEn": "basic",
           "credits": 2,
           "grade": "C"
         },
@@ -127,6 +155,8 @@
           "nameEn": "Law I",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "基礎",
+          "divisionEn": "basic",
           "credits": 2,
           "grade": "C"
         },
@@ -135,6 +165,8 @@
           "nameEn": "Psychology",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "基礎",
+          "divisionEn": "basic",
           "credits": 2,
           "grade": "D"
         },
@@ -143,6 +175,8 @@
           "nameEn": "Applied Machine Translation (Informatics)",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "D"
         },
@@ -151,6 +185,8 @@
           "nameEn": "Applied Machine Translation (Law)",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "D"
         },
@@ -159,6 +195,8 @@
           "nameEn": "Applied Machine Translation (English Reading and Writing)",
           "category": "選択必修",
           "categoryEn": "required elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "C"
         },
@@ -167,6 +205,8 @@
           "nameEn": "Editing Skills That Change the World",
           "category": "選択",
           "categoryEn": "elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "C"
         },
@@ -175,11 +215,47 @@
           "nameEn": "Philosophy of Science",
           "category": "選択",
           "categoryEn": "elective",
+          "division": "展開",
+          "divisionEn": "advanced",
           "credits": 2,
           "grade": "D"
         }
-      ]
+      ],
+      "requirements": [
+        {
+          "division": "導入",
+          "divisionEn": "introductory",
+          "credits": 14
+        },
+        {
+          "division": "基礎",
+          "divisionEn": "basic",
+          "credits": 12
+        },
+        {
+          "division": "展開",
+          "divisionEn": "advanced",
+          "credits": 74
+        },
+        {
+          "division": "基礎・展開のどちらでもよい分",
+          "divisionEn": "basic or advanced, either",
+          "credits": 20,
+          "from": [
+            "基礎",
+            "展開"
+          ]
+        },
+        {
+          "division": "卒業プロジェクト",
+          "divisionEn": "graduation project",
+          "credits": 4
+        }
+      ],
+      "requirementsNote": "卒業に要る 124 単位の内訳は、ZEN大学の募集要項と入学センターの FAQ によります。科目ごとの科目区分（導入・基礎・展開）は、非公式の履修計画ツール ZENTO の科目一覧から引きました（2026-12-23）。上の「区分」は科目属性（必修・選択必修・選択）で、科目区分とは別の分け方です。",
+      "requirementsNoteEn": "The breakdown of the 124 credits needed to graduate is from ZEN University's admissions guide and its admissions FAQ. Each course's division (introductory, basic, advanced) is from the course list of ZENTO, an unofficial course planner (2026-12-23). The \"Category\" column above is the course attribute (required, required elective, elective), a different classification from the division."
     }
   ],
-  "_評価": "grade は利用者から受け取った評語をそのまま書く。換算も推測もしない。ZEN大学の分だけが持つ。"
+  "_評価": "grade は利用者から受け取った評語をそのまま書く。換算も推測もしない。ZEN大学の分だけが持つ。",
+  "_科目区分": "division は科目区分（導入・基礎・展開）。科目属性（category）とは別の分け方。requirements は卒業要件の内訳で、残りは生成のときに数える。from のある行は、その区分で必要分を超えた単位を数える。"
 }
