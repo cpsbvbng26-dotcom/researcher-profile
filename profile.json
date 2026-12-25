@@ -4,16 +4,14 @@
   "initials": "TN",
   "lang": "ja",
   "title": "根本卓哉 | Takuya Nemoto",
-  "description": "根本卓哉（Takuya Nemoto）のプロフィール。修了証と研究者プロフィールへのリンクをまとめています。",
-  "tagline": "コンピュータサイエンスと人工知能を中心に学習を続けています。修了した講座と、その証明をこのページにまとめています。",
+  "description": "根本卓哉（Takuya Nemoto）のプロフィール。学習領域と研究者プロフィールへのリンクをまとめています。",
+  "tagline": "コンピュータサイエンスと人工知能を中心に学習を続けています。学習領域と、研究者プロフィールへのリンクをこのページにまとめています。",
   "siteUrl": "https://cpsbvbng26-dotcom.github.io/researcher-profile/",
   "accent": "#8a6a3d",
   "accentDark": "#b08d57",
   "footer": "© 2026 根本卓哉",
   "labels": {
     "eyebrow": "Profile",
-    "credentials": "修了証",
-    "credentialsNote": "各カードから発行機関の検証ページを開けます。",
     "areas": "学習領域",
     "links": "リンク",
     "verify": "証明書を確認",
@@ -27,63 +25,7 @@
       "url": "https://orcid.org/0009-0000-1406-0547"
     }
   ],
-  "credentials": [
-    {
-      "name": "edX",
-      "items": [
-        {
-          "code": "CS50x",
-          "title": "Introduction to Computer Science",
-          "issuer": "HarvardX",
-          "url": "https://courses.edx.org/certificates/eac0a01d3d424a32a00114c487288fbc"
-        },
-        {
-          "code": "CS50AI",
-          "title": "Introduction to Artificial Intelligence with Python",
-          "issuer": "HarvardX",
-          "url": "https://courses.edx.org/certificates/a746620b6d7d45b583cb41b125e5f807"
-        },
-        {
-          "code": "ER22.1x",
-          "title": "Justice",
-          "issuer": "HarvardX",
-          "url": "https://courses.edx.org/certificates/7584800e9d0048fd94d5d6b1720256b3"
-        },
-        {
-          "code": "CC0201EN",
-          "title": "Introduction to Containers, Kubernetes and OpenShift",
-          "issuer": "IBM",
-          "url": "https://courses.edx.org/certificates/09bd51313ed94fdd8b694164f6745316"
-        }
-      ]
-    },
-    {
-      "name": "東北大学 MOOC",
-      "items": [
-        {
-          "code": "Open Badge",
-          "title": "Radiation Safety",
-          "issuer": "東北大学",
-          "verify": "バッジを確認",
-          "url": "https://www.openbadge-global.com/ns/portal/openbadge/public/assertions/detail/N3dGdVhFTUFNaDd5Z1ZhT2VxYWVaZz09"
-        },
-        {
-          "code": "Open Badge",
-          "title": "Disaster Science",
-          "issuer": "東北大学",
-          "verify": "バッジを確認",
-          "url": "https://www.openbadge-global.com/ns/portal/openbadge/public/assertions/detail/NElCQ3c1Nng0L0JZYlNNSFZ2aVNPUT09"
-        },
-        {
-          "code": "Open Badge",
-          "title": "Mystery of Aurora",
-          "issuer": "東北大学",
-          "verify": "バッジを確認",
-          "url": "https://www.openbadge-global.com/ns/portal/openbadge/public/assertions/detail/cDB4elE1ejd1UDBLZGx6d1NWV2Y5Zz09"
-        }
-      ]
-    }
-  ],
+  "credentials": [],
   "areas": [
     {
       "name": "コンピュータサイエンス",
