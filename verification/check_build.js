@@ -1661,23 +1661,19 @@ section('3l. 図解（目録の地図・始めた時期・窓の結果の地図�
   ok('壊して確かめる：題を空にする・図の役割を外す・図の下の説明を空にする、のどれでも落ちる（' + figBroken.filter((b) => b.length).length + ' / ' + figBroken.length + '）', figBroken.every((b) => b.length > 0));
 })();
 
-section('3z. CV の修了証の注が名乗る Claude Academy の件数（2026-12-08）');
-/* 決めごと 5。cv.json の credentialsNote が書く Claude Academy の件数を、同じ設定の Claude Academy の群のカードの数と突き合わせる。 */
+section('3z. MOOC の修了証を載せていない（2026-12-25）');
+/* 2026-12-25 に、本人が求めて、MOOC の修了証（edX・東北大学 MOOC・Claude Academy）を CV とプロフィールから外した。
+ * それまでここは、CV の注が名乗る Claude Academy の件数を数えていた。数える相手が無くなったので、戻っていないことを見る。 */
 (() => {
-  const cv = JSON.parse(fs.readFileSync(path.join(ROOT, 'cv.json'), 'utf8'));
-  const find = (o, f) => { if (o && typeof o === 'object') { if (f(o)) return o; for (const v of Object.values(o)) { const r = find(v, f); if (r) return r; } } return null; };
-  const 数え = (c) => {
-    const g = find(c, (o) => o.name === 'Claude Academy' && Array.isArray(o.items));
-    const note = (find(c, (o) => typeof o.credentialsNote === 'string') || {}).credentialsNote || '';
-    const m = /Claude Academy の (\d+) 件は/.exec(note);
-    return { 群: g ? g.items.length : -1, 注: m ? Number(m[1]) : -2 };
-  };
-  const r = 数え(cv);
-  ok('CV の注が名乗る Claude Academy の件数（' + r.注 + '）が、群のカードの数（' + r.群 + '）と合う', r.群 === r.注, '');
-  const 壊 = JSON.parse(JSON.stringify(cv));
-  find(壊, (o) => o.name === 'Claude Academy' && Array.isArray(o.items)).items.pop();
-  const b = 数え(壊);
-  ok('壊して確かめる：群からカードを一枚外すと、件数が合わなくなる', b.群 !== b.注, '');
+  const FILES = ['cv.json', 'profile.json', 'site.json', 'site.en.json', 'site.de.json', 'site.fr.json', 'site.it.json'];
+  const MOOC = /CS50|edX|HarvardX|EPFLx|東北大学 MOOC|Tohoku[- ]MOOC|Claude Academy|academy\.claude\.com|openbadge|オープンバッジ|[Oo]pen [Bb]adge/;
+  const 当たり = (texts) => FILES.filter((f) => MOOC.test(texts[f]));
+  const texts = {};
+  FILES.forEach((f) => { texts[f] = fs.readFileSync(path.join(ROOT, f), 'utf8'); });
+  const hit = 当たり(texts);
+  ok('CV・プロフィール・トップの設定に、MOOC の修了証が無い', hit.length === 0, hit.join(', '));
+  const 壊 = Object.assign({}, texts, { 'cv.json': texts['cv.json'].replace('"credentials": []', '"credentials": [{ "name": "edX", "items": [] }]') });
+  ok('壊して確かめる：CV に edX の群を戻すと落ちる', 当たり(壊).length === 1 && 壊['cv.json'] !== texts['cv.json'], '');
 })();
 
 section('4. この検査が名乗る件数');

@@ -25,7 +25,7 @@
   "accentDark": "#b08d57",
   "footer": "© 2026 根本卓哉",
   "footerSet": "ja",
-  "taglineHtml": "トップに置かなかったものを集めた頁です。このサイトの核は <a href=\"./../index.html\">自分が公開したものを、あとから機械で監査すること</a>です。Trinity-Infinity の三篇はその対象です。<strong>捨てたのではありません。</strong>DOI も GitHub も生きています。修了証・学習領域・外部プロフィールは <a href=\"./../cv.html\">CV</a> にあります。<strong>ここにあるものも、査読を受けていません。</strong>",
+  "taglineHtml": "トップに置かなかったものを集めた頁です。このサイトの核は <a href=\"./../index.html\">自分が公開したものを、あとから機械で監査すること</a>です。Trinity-Infinity の三篇はその対象です。<strong>捨てたのではありません。</strong>DOI も GitHub も生きています。修得した科目・学習領域・外部プロフィールは <a href=\"./../cv.html\">CV</a> にあります。<strong>ここにあるものも、査読を受けていません。</strong>",
   "sections": [
     "papers",
     "works"

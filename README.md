@@ -121,9 +121,9 @@ node build.js
   ],
   "credentials": [
     {
-      "name": "edX",
+      "name": "Example issuer",
       "items": [
-        { "code": "CS50x", "title": "Introduction to Computer Science", "issuer": "HarvardX", "url": "https://..." }
+        { "code": "EX101", "title": "Example course", "issuer": "Example University", "url": "https://..." }
       ]
     }
   ],
