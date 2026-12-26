@@ -138,6 +138,11 @@
           "name": "MathOverflow",
           "note": "研究の水準の数学の質問と回答の場",
           "url": "https://mathoverflow.net/users/606715"
+        },
+        {
+          "name": "alphaXiv",
+          "note": "AI Track に置いた稿の著者の頁",
+          "url": "https://www.alphaxiv.org/@takuya-nemoto"
         }
       ]
     },
